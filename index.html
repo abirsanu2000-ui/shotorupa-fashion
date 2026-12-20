@@ -3,137 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>শত রূপা ফ্যাশন | ৩০০+ কালেকশন ও অ্যাডমিন প্যানেল</title>
+<title>শত রূপা ফ্যাশন</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
   body { background: #eef1f5; color: #222; padding-bottom: 65px; }
-  .app-box { max-width: 520px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
-  .top-bar { background: #ff5722; color: #fff; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 99; }
-  .logo { font-size: 18px; font-weight: bold; }
-  .search-wrap { background: #ff5722; padding: 0 12px 10px 12px; }
-  .search-wrap input { width: 100%; padding: 8px 12px; border: none; border-radius: 5px; font-size: 13px; }
-  .grid-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
-  .m-card { border-radius: 8px; padding: 12px 6px; text-align: center; color: #fff; cursor: pointer; font-size: 12px; font-weight: bold; }
-  .c1 { background: #2ecc71; } .c2 { background: #2980b9; } .c3 { background: #8e44ad; }
-  .c4 { background: #e74c3c; } .c5 { background: #f39c12; } .c6 { background: #16a085; }
-  .sec-head { padding: 10px 12px; background: #f8f9fa; border-top: 1px solid #eee; border-bottom: 1px solid #eee; font-weight: bold; font-size: 14px; color: #ff5722; display: flex; justify-content: space-between; }
-  .p-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; }
-  .p-card { border: 1px solid #eee; border-radius: 6px; overflow: hidden; background: #fff; text-align: center; padding-bottom: 8px; }
-  .p-img { height: 120px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 15px; background-size: cover; background-position: center; }
-  .p-name { font-size: 13px; font-weight: bold; margin: 6px 6px 2px 6px; }
-  .p-price { color: #e53935; font-weight: bold; font-size: 14px; margin-bottom: 6px; }
-  .p-btn { background: #ff5722; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; width: 88%; }
+  .app { max-width: 520px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+  .top { background: #ff5722; color: #fff; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 99; }
+  .search { background: #ff5722; padding: 0 12px 10px 12px; }
+  .search input { width: 100%; padding: 8px 12px; border: none; border-radius: 5px; font-size: 13px; }
+  .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
+  .m-btn { border-radius: 8px; padding: 12px 5px; text-align: center; color: #fff; cursor: pointer; font-size: 12px; font-weight: bold; }
+  .head { padding: 10px 12px; background: #f8f9fa; border-top: 1px solid #eee; border-bottom: 1px solid #eee; font-weight: bold; font-size: 14px; color: #ff5722; display: flex; justify-content: space-between; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; }
+  .card { border: 1px solid #eee; border-radius: 6px; overflow: hidden; background: #fff; text-align: center; padding-bottom: 8px; }
+  .img { height: 125px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 14px; background-size: cover; background-position: center; background-color: #2980b9; }
+  .name { font-size: 13px; font-weight: bold; margin: 6px 6px 2px 6px; }
+  .price { color: #e53935; font-weight: bold; font-size: 14px; margin-bottom: 6px; }
+  .btn { background: #ff5722; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; width: 88%; }
   .tab { display: none; } .tab.active { display: block; }
-  .admin-card { margin: 10px 12px; padding: 12px; border: 1px solid #ddd; border-left: 4px solid #ff5722; border-radius: 6px; font-size: 13px; background: #fff; }
-  .btn-sm { padding: 4px 10px; border: none; border-radius: 4px; color: #fff; font-size: 11px; cursor: pointer; font-weight: bold; margin-right: 5px; margin-top: 6px; }
+  .ord-card { margin: 10px 12px; padding: 12px; border: 1px solid #ddd; border-left: 4px solid #ff5722; border-radius: 6px; font-size: 13px; background: #fff; }
   .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 999; }
-  .modal-box { background: #fff; padding: 18px; border-radius: 8px; width: 92%; max-width: 380px; }
-  .modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 8px; margin: 5px 0 10px 0; border: 1px solid #ccc; border-radius: 4px; }
-  .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; background: #fff; border-top: 1px solid #ddd; display: flex; padding: 8px 0; z-index: 100; }
-  .b-item { flex: 1; text-align: center; font-size: 12px; color: #555; cursor: pointer; font-weight: bold; }
-  .b-item.active { color: #ff5722; }
+  .m-box { background: #fff; padding: 18px; border-radius: 8px; width: 92%; max-width: 380px; }
+  .m-box input, .m-box select, .m-box textarea { width: 100%; padding: 8px; margin: 5px 0 10px 0; border: 1px solid #ccc; border-radius: 4px; }
+  .nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; background: #fff; border-top: 1px solid #ddd; display: flex; padding: 9px 0; z-index: 100; }
+  .n-btn { flex: 1; text-align: center; font-size: 12px; color: #555; cursor: pointer; font-weight: bold; }
+  .n-btn.active { color: #ff5722; }
 </style>
 </head>
 <body>
 
-<div class="app-box">
-  <div class="top-bar">
-    <div class="logo">SB শত রূপা ফ্যাশন (৩০০+)</div>
-    <div style="font-size:12px; background:rgba(255,255,255,0.2); padding:4px 8px; border-radius:4px; cursor:pointer;" onclick="openAdminTab()">🔐 Admin</div>
+<div class="app">
+  <div class="top">
+    <b>SB শত রূপা ফ্যাশন</b>
+    <span style="font-size:12px; background:rgba(255,255,255,0.2); padding:4px 8px; border-radius:4px; cursor:pointer;" onclick="openAdmin()">🔐 Admin</span>
   </div>
-
-  <div class="search-wrap">
-    <input type="text" id="q" placeholder="৩০০টি পোশাকের মধ্যে খুঁজুন (যেমন: M-105, W-250)..." onkeyup="draw()">
-  </div>
+  <div class="search"><input type="text" id="q" placeholder="পোশাকের নাম বা কোড লিখুন..." onkeyup="draw()"></div>
 
   <div id="homeTab" class="tab active">
-    <div class="grid-menu">
-      <div class="m-card c1" onclick="setFilter('all')">🛍️ সব প্রোডাক্ট (৩০০)</div>
-      <div class="m-card c2" onclick="setFilter('men')">👔 ছেলেদের (১০০)</div>
-      <div class="m-card c3" onclick="setFilter('women')">👗 মেয়েদের (১০০)</div>
-      <div class="m-card c4" onclick="setFilter('kids')">🧸 বাচ্চাদের (১০০)</div>
-      <div class="m-card c5" onclick="setFilter('hot')">🔥 জনপ্রিয় (৩০)</div>
-      <div class="m-card c6" onclick="openAdminTab()">📊 Admin Panel</div>
+    <div class="menu">
+      <div class="m-btn" style="background:#2ecc71;" onclick="setCat('all')">🛍️ সব (৩০০)</div>
+      <div class="m-btn" style="background:#2980b9;" onclick="setCat('men')">👔 ছেলেদের (১০০)</div>
+      <div class="m-btn" style="background:#8e44ad;" onclick="setCat('women')">👗 মেয়েদের (১০০)</div>
+      <div class="m-btn" style="background:#e74c3c;" onclick="setCat('kids')">🧸 বাচ্চাদের (১০০)</div>
+      <div class="m-btn" style="background:#f39c12;" onclick="openForm('কাস্টম অর্ডার - ৳১৫০০')">📝 সরাসরি অর্ডার</div>
+      <div class="m-btn" style="background:#16a085;" onclick="openAdmin()">📊 Admin Panel</div>
     </div>
-
-    <div class="sec-head">
-      <span id="catTitle">সকল কালেকশন (৩০০ টি)</span>
-      <span style="color:#666; font-size:12px;">COD</span>
-    </div>
-    <div class="p-grid" id="grid"></div>
+    <div class="head"><span id="cTitle">সকল কালেকশন (৩০০ টি)</span><span>COD</span></div>
+    <div class="grid" id="grid"></div>
   </div>
 
   <div id="adminTab" class="tab">
-    <div class="sec-head">
-      <span>📊 প্রাপ্ত অর্ডারসমূহ</span>
-      <span style="color:#e53935; cursor:pointer;" onclick="clearAll()">সব মুছুন</span>
-    </div>
-    <div id="adminList"></div>
+    <div class="head"><span>📊 প্রাপ্ত অর্ডারসমূহ</span><span style="color:#e53935; cursor:pointer;" onclick="clearOrd()">সব মুছুন</span></div>
+    <div id="ordList"></div>
   </div>
 
-  <div class="bottom-nav">
-    <div class="b-item active" onclick="switchTab('homeTab', this)">🏠 হোম (৩০০)</div>
-    <div class="b-item" onclick="setFilter('all'); switchTab('homeTab', this)">🛍️ সব পোশাক</div>
-    <div class="b-item" onclick="openAdminTab(this)">🔐 Admin Panel</div>
+  <div class="nav">
+    <div class="n-btn active" onclick="goTab('homeTab', this)">🏠 হোম</div>
+    <div class="n-btn" onclick="setCat('all'); goTab('homeTab', this)">🛍️ সব পোশাক</div>
+    <div class="n-btn" onclick="openAdmin(this)">🔐 Admin Panel</div>
   </div>
 </div>
 
 <div class="modal" id="modal">
-  <div class="modal-box">
+  <div class="m-box">
     <h3 style="color:#ff5722; margin-bottom:10px;">অর্ডার ফর্ম <span style="float:right; cursor:pointer; color:#333;" onclick="closeForm()">✖</span></h3>
-    <form onsubmit="saveOrder(event)">
+    <form onsubmit="saveOrd(event)">
       <input type="text" id="pTitle" readonly style="background:#f2f2f2; font-weight:bold;">
       <input type="text" id="uName" placeholder="আপনার পূর্ণ নাম *" required>
       <input type="tel" id="uPhone" placeholder="মোবাইল নম্বর *" required>
       <select id="uSize"><option>সাইজ: M</option><option selected>সাইজ: L</option><option>সাইজ: XL</option><option>বাচ্চাদের সাইজ</option></select>
       <input type="number" id="uQty" value="1" min="1">
       <textarea id="uAddr" rows="2" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা *" required></textarea>
-      <button type="submit" class="p-btn" style="background:#2ecc71; width:100%; padding:10px;">✅ অর্ডার কনফার্ম করুন</button>
+      <button type="submit" class="btn" style="background:#2ecc71; width:100%; padding:10px;">✅ অর্ডার কনফার্ম করুন</button>
     </form>
   </div>
 </div>
 
+<script src="products.js"></script>
 <script>
-  var adminPass = "1234";
-  var activeCat = "all";
-  var products = [];
+  var curCat = "all";
+  var data = (typeof allProducts !== "undefined") ? allProducts : [];
 
-  // আপনার আসল পোশাকের ছবি ও তথ্য নিচে বসাবেন (উদাহরণ হিসেবে প্রথম ৩টি দেওয়া হলো)
-  var customProducts = [
-    { cat: "men", code: "M-101", name: "প্রিমিয়াম পাঞ্জাবি", price: 1500, bg: "#2980b9", img: "" },
-    { cat: "women", code: "W-101", name: "জর্জেট থ্রি-পিস", price: 1800, bg: "#8e44ad", img: "" },
-    { cat: "kids", code: "K-101", name: "বেবি কটন সেট", price: 950, bg: "#e74c3c", img: "" }
-  ];
-
-  for (var x = 0; x < customProducts.length; x++) {
-    products.push(customProducts[x]);
-  }
-
-  // বাকি ২৯৭টি প্রোডাক্ট অটোমেটিক তৈরি হয়ে মোট ৩০০টি পূর্ণ হবে
-  var groups = [
-    { c: "men", p: "M-", t: "ছেলেদের পোশাক", pr: 1500, bg: "#2980b9" },
-    { c: "women", p: "W-", t: "মেয়েদের পোশাক", pr: 1800, bg: "#8e44ad" },
-    { c: "kids", p: "K-", t: "বাচ্চাদের পোশাক", pr: 950, bg: "#e74c3c" }
-  ];
-
-  for (var g = 0; g < 3; g++) {
-    for (var n = 2; n <= 100; n++) {
-      products.push({
-        cat: groups[g].c,
-        code: groups[g].p + (100 + n),
-        name: groups[g].t + " #" + n,
-        price: groups[g].pr,
-        bg: groups[g].bg,
-        img: "",
-        hot: n <= 10
-      });
-    }
-  }
-
-  function setFilter(c) {
-    activeCat = c;
-    var titles = { all: "সকল কালেকশন (৩০০ টি)", men: "ছেলেদের কালেকশন (১০০ টি)", women: "মেয়েদের কালেকশন (১০০ টি)", kids: "বাচ্চাদের কালেকশন (১০০ টি)", hot: "জনপ্রিয় কালেকশন (৩০ টি)" };
-    document.getElementById("catTitle").innerText = titles[c];
+  function setCat(c) {
+    curCat = c;
+    var t = { all: "সকল কালেকশন (৩০০ টি)", men: "ছেলেদের কালেকশন (১০০ টি)", women: "মেয়েদের কালেকশন (১০০ টি)", kids: "বাচ্চাদের কালেকশন (১০০ টি)" };
+    document.getElementById("cTitle").textContent = t[c];
     draw();
   }
 
@@ -142,37 +96,34 @@
     box.textContent = "";
     var q = document.getElementById("q").value.toLowerCase();
 
-    for (var i = 0; i < products.length; i++) {
-      var p = products[i];
-      var okCat = (activeCat === "all" || p.cat === activeCat || (activeCat === "hot" && p.hot));
-      var okSearch = (p.name.toLowerCase().indexOf(q) > -1 || p.code.toLowerCase().indexOf(q) > -1);
-
-      if (okCat && okSearch) {
+    for (var i = 0; i < data.length; i++) {
+      var p = data[i];
+      if ((curCat === "all" || p.cat === curCat) && (p.name.toLowerCase().indexOf(q) > -1 || p.code.toLowerCase().indexOf(q) > -1)) {
         var card = document.createElement("div");
-        card.className = "p-card";
+        card.className = "card";
 
         var img = document.createElement("div");
-        img.className = "p-img";
-        img.style.backgroundColor = p.bg;
-        if (p.img) { img.style.backgroundImage = "url('" + p.img + "')"; }
-        else { img.textContent = p.code; }
+        img.className = "img";
+        if (p.cat === "women") img.style.backgroundColor = "#8e44ad";
+        if (p.cat === "kids") img.style.backgroundColor = "#e74c3c";
+        if (p.img) { img.style.backgroundImage = "url('" + p.img + "')"; } else { img.textContent = p.code; }
         card.appendChild(img);
 
         var nm = document.createElement("div");
-        nm.className = "p-name";
+        nm.className = "name";
         nm.textContent = p.name;
         card.appendChild(nm);
 
         var pr = document.createElement("div");
-        pr.className = "p-price";
+        pr.className = "price";
         pr.textContent = "৳ " + p.price;
         card.appendChild(pr);
 
         var btn = document.createElement("button");
-        btn.className = "p-btn";
+        btn.className = "btn";
         btn.textContent = "অর্ডার করুন";
-        btn.setAttribute("data-info", p.name + " (" + p.code + ") - ৳" + p.price);
-        btn.onclick = function() { openForm(this.getAttribute("data-info")); };
+        btn.setAttribute("data-i", p.name + " (" + p.code + ") - ৳" + p.price);
+        btn.onclick = function() { openForm(this.getAttribute("data-i")); };
         card.appendChild(btn);
 
         box.appendChild(card);
@@ -180,16 +131,10 @@
     }
   }
 
-  function openForm(txt) {
-    document.getElementById("pTitle").value = txt;
-    document.getElementById("modal").style.display = "flex";
-  }
+  function openForm(t) { document.getElementById("pTitle").value = t; document.getElementById("modal").style.display = "flex"; }
+  function closeForm() { document.getElementById("modal").style.display = "none"; }
 
-  function closeForm() {
-    document.getElementById("modal").style.display = "none";
-  }
-
-  function saveOrder(e) {
+  function saveOrd(e) {
     e.preventDefault();
     var ord = {
       id: "ORD-" + Math.floor(1000 + Math.random() * 9000),
@@ -198,9 +143,50 @@
       phone: document.getElementById("uPhone").value,
       size: document.getElementById("uSize").value,
       qty: document.getElementById("uQty").value,
-      addr: document.getElementById("uAddr").value,
-      status: "Pending"
+      addr: document.getElementById("uAddr").value
     };
+    var arr = JSON.parse(localStorage.getItem("sb_orders") || "[]");
+    arr.unshift(ord);
+    localStorage.setItem("sb_orders", JSON.stringify(arr));
+    alert("অর্ডার সফল হয়েছে! আইডি: " + ord.id);
+    e.target.reset();
+    closeForm();
+  }
 
-    var list = JSON.parse(localStorage.getItem("sb_orders") || "[]");
-    list.unshift(ord);
+  function openAdmin(el) {
+    if (prompt("Admin Password দিন (1234):") === "1234") {
+      showOrd();
+      goTab("adminTab", el);
+    }
+  }
+
+  function showOrd() {
+    var box = document.getElementById("ordList");
+    var arr = JSON.parse(localStorage.getItem("sb_orders") || "[]");
+    box.textContent = arr.length === 0 ? "কোনো অর্ডার নেই।" : "";
+    for (var i = 0; i < arr.length; i++) {
+      var o = arr[i];
+      var d = document.createElement("div");
+      d.className = "ord-card";
+      d.textContent = o.id + " | " + o.item + " (" + o.size + " x " + o.qty + ") | নাম: " + o.name + ", ফোন: " + o.phone + ", ঠিকানা: " + o.addr;
+      box.appendChild(d);
+    }
+  }
+
+  function clearOrd() { localStorage.removeItem("sb_orders"); showOrd(); }
+
+  function goTab(id, el) {
+    var tabs = document.querySelectorAll(".tab");
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+    document.getElementById(id).classList.add("active");
+    if (el) {
+      var navs = document.querySelectorAll(".n-btn");
+      for (var j = 0; j < navs.length; j++) navs[j].classList.remove("active");
+      el.classList.add("active");
+    }
+  }
+
+  draw();
+</script>
+</body>
+</html>
