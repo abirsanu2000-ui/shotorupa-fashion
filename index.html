@@ -3,188 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>শত রূপা ফ্যাশন</title>
+    <title>শত রূপা ফ্যাশন | প্রিমিয়াম ক্লথিং স্টোর</title>
     <style>
+        :root {
+            --primary: #1a252f;
+            --secondary: #f39c12;
+            --accent: #28a745;
+            --whatsapp: #25D366;
+            --bg-light: #f4f7f6;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
+            background-color: var(--bg-light);
             margin: 0;
             padding: 0;
             color: #333;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
         }
 
-        /* হেডার সেকশন */
+        /* অফার বার */
+        .top-bar {
+            background-color: var(--secondary);
+            color: #fff;
+            text-align: center;
+            padding: 7px 10px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* হেডার ও মেনু */
         header {
-            background-color: #1a252f;
-            color: #ffffff;
-            text-align: center;
-            padding: 25px 15px 15px 15px;
+            background-color: var(--primary);
+            color: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
 
-        header h1 {
-            margin: 0 0 8px 0;
-            font-size: 28px;
-            letter-spacing: 0.5px;
-        }
-
-        header p {
-            margin: 0;
-            font-size: 14px;
-            color: #cfd8dc;
-        }
-
-        /* নেভিগেশন বার */
-        nav {
-            background-color: #2c3e50;
-            text-align: center;
-            padding: 12px 0;
-        }
+        .logo h1 { margin: 0; font-size: 24px; }
+        .logo span { color: var(--secondary); }
 
         nav a {
-            color: #ffffff;
+            color: #fff;
             text-decoration: none;
-            margin: 0 18px;
+            margin-left: 18px;
             font-size: 15px;
-            font-weight: 500;
             cursor: pointer;
-            transition: color 0.2s;
+        }
+        nav a:hover { color: var(--secondary); }
+
+        /* হিরো ব্যানার */
+        .hero {
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .hero h2 { font-size: 32px; margin: 0 0 10px 0; }
+        .hero p { font-size: 16px; color: #dcdde1; max-width: 600px; margin: 0 auto 22px auto; }
+        .hero-btn {
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
         }
 
-        nav a:hover {
-            color: #f39c12;
-        }
-
-        /* মূল কনটেন্ট এরিয়া */
-        main {
-            flex: 1;
-            padding: 40px 15px;
-        }
-
-        /* প্রোডাক্ট কার্ড সেকশন */
-        .product-container {
+        /* ট্রাস্ট ব্যাজ */
+        .features {
             display: flex;
             justify-content: center;
-            gap: 25px;
+            gap: 20px;
             flex-wrap: wrap;
-            max-width: 960px;
-            margin: 0 auto 40px auto;
+            padding: 25px 5%;
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .feature-box { text-align: center; max-width: 240px; }
+        .feature-box h4 { margin: 0 0 4px 0; color: var(--primary); }
+        .feature-box p { margin: 0; font-size: 13px; color: #666; }
+
+        /* সার্চ ও ফিল্টার */
+        .filter-section {
+            max-width: 1100px;
+            margin: 35px auto 20px auto;
+            padding: 0 15px;
+            text-align: center;
+        }
+        .search-box {
+            width: 100%;
+            max-width: 450px;
+            padding: 11px 16px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            outline: none;
+        }
+        .search-box:focus { border-color: var(--secondary); }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* প্রোডাক্ট গ্রিড */
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 20px;
+            max-width: 1150px;
+            margin: 0 auto 50px auto;
+            padding: 0 15px;
         }
 
         .product-card {
-            background: #ffffff;
+            background: #fff;
             border-radius: 8px;
-            padding: 20px;
-            width: 240px;
+            padding: 15px;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            transition: transform 0.2s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
         }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-        }
+        .product-card:hover { transform: translateY(-4px); }
 
         .product-card img {
             width: 100%;
             height: 180px;
             object-fit: cover;
             border-radius: 6px;
-            margin-bottom: 15px;
-            background-color: #eaeaea;
+            margin-bottom: 10px;
         }
 
-        .product-card h3 {
-            margin: 0 0 8px 0;
-            font-size: 19px;
-            color: #222;
-        }
-
-        .product-card p {
-            margin: 0 0 18px 0;
-            font-size: 15px;
-            color: #555;
-        }
+        .product-code { font-size: 12px; color: #888; }
+        .product-card h3 { margin: 5px 0; font-size: 17px; }
+        .price { font-size: 16px; font-weight: bold; color: var(--accent); margin-bottom: 12px; }
 
         .order-btn {
-            background-color: #28a745;
+            width: 100%;
+            background-color: var(--accent);
             color: white;
             border: none;
-            padding: 9px 22px;
-            font-size: 15px;
+            padding: 9px;
+            font-size: 14px;
             border-radius: 5px;
             cursor: pointer;
             font-weight: bold;
-            transition: background-color 0.2s;
         }
+        .order-btn:hover { background-color: #218838; }
 
-        .order-btn:hover {
-            background-color: #218838;
-        }
-
-        /* অর্ডার ফর্ম সেকশন (শুরুতে লুকানো থাকবে) */
+        /* অর্ডার ফর্ম (শুরুতে লুকানো থাকবে) */
         .order-form-container {
-            display: none; /* বাটনে ক্লিক করার আগ পর্যন্ত হাইড থাকবে */
-            background: #ffffff;
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 30px;
+            display: none;
+            background: #fff;
+            max-width: 500px;
+            margin: 0 auto 50px auto;
+            padding: 25px;
             border-radius: 10px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-            animation: fadeIn 0.4s ease-in-out;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-top: 5px solid var(--secondary);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .order-form-container h2 {
-            text-align: center;
-            margin-top: 0;
-            margin-bottom: 22px;
-            font-size: 22px;
-            color: #222;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .form-group label span {
-            color: red;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+        .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 10px 12px;
+            padding: 10px;
             border: 1px solid #ccc;
             border-radius: 5px;
             font-size: 14px;
-            box-sizing: border-box;
         }
 
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: #f39c12;
-            outline: none;
+        .bill-summary {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px dashed #ccc;
+            margin-bottom: 15px;
+            font-size: 14px;
         }
+        .bill-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .bill-total { border-top: 1px solid #ddd; padding-top: 6px; font-weight: bold; font-size: 16px; }
 
         .submit-btn {
             width: 100%;
-            background-color: #f39c12;
+            background-color: var(--whatsapp);
             color: white;
             border: none;
             padding: 12px;
@@ -192,141 +221,98 @@
             font-weight: bold;
             border-radius: 5px;
             cursor: pointer;
-            margin-top: 8px;
-            transition: background-color 0.2s;
         }
 
-        .submit-btn:hover {
-            background-color: #e67e22;
+        /* রিভিউ ও ফুটার */
+        .reviews {
+            background: #fff;
+            padding: 40px 5%;
+            text-align: center;
+        }
+        .review-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 20px auto 0 auto;
+        }
+        .review-card {
+            background: var(--bg-light);
+            padding: 18px;
+            border-radius: 8px;
+            width: 290px;
+            font-size: 14px;
         }
 
-        /* ফুটার সেকশন */
         footer {
-            background-color: #1a252f;
+            background-color: var(--primary);
             color: #cfd8dc;
             text-align: center;
-            padding: 20px 15px;
+            padding: 25px 15px;
             font-size: 14px;
-            margin-top: auto;
         }
 
-        footer p {
-            margin: 5px 0;
+        .floating-wa {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--whatsapp);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
         }
     </style>
 </head>
 <body>
 
-    <!-- হেডার -->
+    <div class="top-bar">🎉 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা! পণ্য হাতে পেয়ে টাকা পরিশোধ করুন।</div>
+
     <header id="home">
-        <h1>শত রূপা ফ্যাশন</h1>
-        <p>সবার জন্য প্রিমিয়াম ও আরামদায়ক পোশাকের সমাহার</p>
+        <div class="logo"><h1>শত রূপা <span>ফ্যাশন</span></h1></div>
+        <nav>
+            <a href="#home">হোম</a>
+            <a href="#collection">কালেকশন</a>
+            <a onclick="openOrderForm('', 0)">অর্ডার করুন</a>
+            <a href="#contact">যোগাযোগ</a>
+        </nav>
     </header>
 
-    <!-- নেভিগেশন মেনু -->
-    <nav>
-        <a href="#home">হোম</a>
-        <a href="#collection">কালেকশন</a>
-        <a onclick="openOrderForm('')">অর্ডার করুন</a>
-        <a href="#contact">যোগাযোগ</a>
-    </nav>
+    <section class="hero">
+        <h2>সবার জন্য প্রিমিয়াম ও আরামদায়ক পোশাকের সমাহার</h2>
+        <p>ছেলেদের এক্সক্লুসিভ পাঞ্জাবি, মেয়েদের থ্রি-পিস এবং বাচ্চাদের সেরা মানের পোশাক এখন আপনার হাতের নাগালে।</p>
+        <a href="#collection" class="hero-btn">পোশাকগুলো দেখুন</a>
+    </section>
 
-    <!-- মূল অংশ -->
-    <main>
-        <!-- শুধুমাত্র তিনটি পোশাকের কালেকশন -->
-        <div class="product-container" id="collection">
-            <div class="product-card">
-                <!-- নিচের src="" এর ভেতরে আপনার ছবির লিংক বা ফাইলের নাম বসাবেন -->
-                <img src="panjabi.jpg" alt="ছেলেদের পাঞ্জাবি">
-                <h3>ছেলেদের পাঞ্জাবি</h3>
-                <p>মূল্য: ১,৫০০ টাকা</p>
-                <button class="order-btn" onclick="openOrderForm('ছেলেদের পাঞ্জাবি')">অর্ডার করুন</button>
-            </div>
-
-            <div class="product-card">
-                <img src="threepiece.jpg" alt="মেয়েদের থ্রি-পিস">
-                <h3>মেয়েদের থ্রি-পিস</h3>
-                <p>মূল্য: ১,৮০০ টাকা</p>
-                <button class="order-btn" onclick="openOrderForm('মেয়েদের থ্রি-পিস')">অর্ডার করুন</button>
-            </div>
-
-            <div class="product-card">
-                <img src="kids.jpg" alt="বাচ্চাদের পোশাক">
-                <h3>বাচ্চাদের পোশাক</h3>
-                <p>মূল্য: ৯৫০ টাকা</p>
-                <button class="order-btn" onclick="openOrderForm('বাচ্চাদের পোশাক')">অর্ডার করুন</button>
-            </div>
+    <section class="features">
+        <div class="feature-box">
+            <h4>🚚 দ্রুত ডেলিভারি</h4>
+            <p>সারা দেশে ২-৩ দিনের মধ্যে হোম ডেলিভারি</p>
         </div>
-
-        <!-- অর্ডার ফর্ম (ক্লিক করলে ওপেন হবে) -->
-        <div class="order-form-container" id="orderFormSection">
-            <h2>অর্ডার ফর্ম</h2>
-            <form id="checkoutForm" onsubmit="submitOrder(event)">
-                <div class="form-group">
-                    <label>আপনার নাম <span>*</span></label>
-                    <input type="text" id="customerName" placeholder="পূর্ণ নাম লিখুন" required>
-                </div>
-
-                <div class="form-group">
-                    <label>মোবাইল নম্বর <span>*</span></label>
-                    <input type="tel" id="customerPhone" placeholder="017XXXXXXXX" required>
-                </div>
-
-                <div class="form-group">
-                    <label>পছন্দের পোশাক সিলেক্ট করুন <span>*</span></label>
-                    <select id="selectedProduct" required>
-                        <option value="">-- পোশাক বেছে নিন --</option>
-                        <option value="ছেলেদের পাঞ্জাবি">ছেলেদের পাঞ্জাবি (১,৫০০ টাকা)</option>
-                        <option value="মেয়েদের থ্রি-পিস">মেয়েদের থ্রি-পিস (১,৮০০ টাকা)</option>
-                        <option value="বাচ্চাদের পোশাক">বাচ্চাদের পোশাক (৯৫০ টাকা)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>পরিমাণ (কয়টি) <span>*</span></label>
-                    <input type="number" id="quantity" value="1" min="1" required>
-                </div>
-
-                <div class="form-group">
-                    <label>সম্পূর্ণ ডেলিভারি ঠিকানা <span>*</span></label>
-                    <textarea id="address" rows="3" placeholder="গ্রাম/রাস্তা, থানা, জেলা লিখুন" required></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">অর্ডার কনফার্ম করুন</button>
-            </form>
+        <div class="feature-box">
+            <h4>💵 ক্যাশ অন ডেলিভারি</h4>
+            <p>পণ্য দেখে তারপর টাকা পরিশোধের সুবিধা</p>
         </div>
-    </main>
+        <div class="feature-box">
+            <h4>🔄 সহজ এক্সচেঞ্জ</h4>
+            <p>সাইজ বা পণ্যে সমস্যা হলে সহজ পরিবর্তন</p>
+        </div>
+    </section>
 
-    <!-- ফুটার -->
-    <footer id="contact">
-        <p>যোগাযোগ: 017XXXXXXXX | ইমেইল: info@shotorupa.com</p>
-        <p>© ২০২৬ শত রূপা ফ্যাশন - সর্বস্বত্ব সংরক্ষিত</p>
-    </footer>
+    <div class="filter-section" id="collection">
+        <h2>আমাদের পোশাকের কালেকশন</h2>
+        <input type="text" id="searchInput" class="search-box" placeholder="পোশাকের নাম বা কোড লিখুন (যেমন: পাঞ্জাবি, DR-101)..." onkeyup="filterProducts()">
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="setCategory('all', this)">সব পোশাক (২০০)</button>
+            <button class="filter-btn" onclick="setCategory('men', this)">ছেলেদের পাঞ্জাবি</button>
+            <button class="filter-btn" onclick="setCategory('women', this)">মেয়েদের থ্রি-পিস</button>
+            <button class="filter-btn" onclick="setCategory('kids', this)">বাচ্চাদের পোশাক</button>
+        </div>
+    </div>
 
-    <script>
-        function openOrderForm(productName) {
-            const formSection = document.getElementById('orderFormSection');
-            formSection.style.display = 'block';
-
-            const productSelect = document.getElementById('selectedProduct');
-            if (productName) {
-                productSelect.value = productName;
-            }
-
-            formSection.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function submitOrder(event) {
-            event.preventDefault();
-            const name = document.getElementById('customerName').value;
-            const product = document.getElementById('selectedProduct').value;
-            const qty = document.getElementById('quantity').value;
-            
-            alert(`ধন্যবাদ ${name}! আপনার "${product}" (${qty} টি)-এর অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে।`);
-            document.getElementById('checkoutForm').reset();
-            document.getElementById('orderFormSection').style.display = 'none';
-        }
-    </script>
-
-</body>
-</html>
+    <div class="product-container" id="productGrid"></div>
