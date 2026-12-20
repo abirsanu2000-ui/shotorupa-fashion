@@ -3,129 +3,334 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>শত রূপা ফ্যাশন</title>
+<title>শত রূপা ফ্যাশন | প্রোডাক্ট ক্যাটালগ</title>
 <style>
-  body { font-family: sans-serif; margin: 0; background: #eff0f5; color: #212121; }
-  header { background: #f85606; color: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-  .logo { font-size: 22px; font-weight: bold; }
-  .search-box { padding: 8px 12px; border: none; border-radius: 4px; width: 45%; max-width: 400px; }
-  .banner { background: linear-gradient(120deg, #ff512f, #dd2476); color: #fff; text-align: center; padding: 40px 15px; }
-  .cats { display: flex; justify-content: center; gap: 10px; padding: 15px; flex-wrap: wrap; }
-  .cat-btn { background: #fff; border: 1px solid #ddd; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; }
-  .cat-btn.active { background: #f85606; color: #fff; border-color: #f85606; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; max-width: 1100px; margin: 0 auto 40px auto; padding: 0 15px; }
-  .card { background: #fff; border-radius: 5px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between; }
-  .card img { width: 100%; height: 160px; object-fit: cover; }
-  .card-body { padding: 10px; }
-  .title { font-size: 14px; font-weight: bold; margin-bottom: 5px; }
-  .price { color: #f85606; font-size: 16px; font-weight: bold; margin-bottom: 8px; }
-  .btn { width: 100%; background: #f85606; color: #fff; border: none; padding: 8px; border-radius: 4px; cursor: pointer; font-weight: bold; }
-  .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 200; }
-  .modal-content { background: #fff; padding: 20px; border-radius: 6px; width: 90%; max-width: 400px; }
-  .modal-content input, .modal-content select, .modal-content textarea { width: 100%; padding: 8px; margin: 6px 0 12px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-  footer { background: #2e2e54; color: #fff; text-align: center; padding: 20px; font-size: 13px; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background-color: #f4f6f9;
+    color: #333;
+  }
+
+  /* টপ কমলা-লাল হেডার বার (স্ক্রিনশটের মতো) */
+  .top-header {
+    background: linear-gradient(90deg, #ff5722, #e64a19);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .brand-badge {
+    background: #fff;
+    color: #ff5722;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .search-input {
+    padding: 7px 14px;
+    border-radius: 4px;
+    border: none;
+    width: 320px;
+    max-width: 50%;
+    font-size: 13px;
+    outline: none;
+  }
+
+  /* মূল লেআউট: বাম পাশে সাইডবার + ডান পাশে প্রোডাক্ট গ্রিড */
+  .main-wrapper {
+    display: flex;
+    min-height: calc(100vh - 50px);
+  }
+
+  /* বাম পাশের ক্যাটাগরি সাইডবার */
+  .sidebar {
+    width: 210px;
+    background: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    padding: 10px 0;
+    flex-shrink: 0;
+    position: sticky;
+    top: 48px;
+    height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+
+  .sidebar-item {
+    padding: 10px 15px;
+    font-size: 13px;
+    color: #444;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #f5f5f5;
+    transition: all 0.15s;
+  }
+
+  .sidebar-item:hover, .sidebar-item.active {
+    background-color: #fff3e0;
+    color: #ff5722;
+    font-weight: bold;
+    border-left: 4px solid #ff5722;
+  }
+
+  /* ডান পাশের মেইন ক্যাটালগ এরিয়া */
+  .catalog-content {
+    flex: 1;
+    padding: 15px;
+    overflow-x: hidden;
+  }
+
+  /* প্রতিটি ক্যাটাগরির সেকশন বক্স (স্ক্রিনশটের মতো) */
+  .category-section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  /* ক্যাটাগরি হেডার বার */
+  .category-title-bar {
+    background: #eef2f7;
+    padding: 8px 15px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #1e293b;
+    border-bottom: 1px solid #dce4ec;
+  }
+
+  /* ঘন প্রোডাক্ট গ্রিড (স্ক্রিনশটের মতো এক সারিতে অনেকগুলো কার্ড) */
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 10px;
+    padding: 12px;
+  }
+
+  /* ছোট ও পরিচ্ছন্ন প্রোডাক্ট কার্ড */
+  .item-card {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 5px;
+    padding: 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    border-color: #ff5722;
+  }
+
+  .item-card img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #f9f9f9;
+    margin-bottom: 6px;
+  }
+
+  .item-name {
+    font-size: 12px;
+    color: #333;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+  }
+
+  .item-price {
+    font-size: 12px;
+    color: #ff5722;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  .order-mini-btn {
+    background: #ff5722;
+    color: white;
+    border: none;
+    padding: 4px 6px;
+    font-size: 11px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+  }
+
+  /* অর্ডার পপ-আপ ফর্ম */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 15px;
+  }
+
+  .modal-card {
+    background: #fff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  .modal-card h3 {
+    color: #ff5722;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+  }
+
+  .modal-card input, .modal-card select, .modal-card textarea {
+    width: 100%;
+    padding: 9px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  .wa-submit-btn {
+    width: 100%;
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 11px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  /* মোবাইল স্ক্রিনের জন্য রেসপন্সিভ */
+  @media (max-width: 768px) {
+    .main-wrapper { flex-direction: column; }
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: static;
+      display: flex;
+      overflow-x: auto;
+      padding: 5px;
+    }
+    .sidebar-item {
+      white-space: nowrap;
+      border-bottom: none;
+      border-left: none !important;
+      border-radius: 15px;
+      padding: 6px 12px;
+      margin-right: 5px;
+    }
+    .items-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px;
+    }
+    .item-card img { height: 100px; }
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">শত রূপা ফ্যাশন</div>
-  <input type="text" id="search" class="search-box" placeholder="পোশাক খুঁজুন..." onkeyup="filterData()">
-</header>
+  <header class="top-header">
+    <div class="brand-area">
+      <span class="brand-badge">SB</span>
+      <span>শত রূপা ফ্যাশন</span>
+    </div>
+    <input type="text" id="searchInput" class="search-input" placeholder="পোশাকের নাম বা কোড লিখুন..." onkeyup="searchItems()">
+  </header>
 
-<div class="banner">
-  <h2>মেগা ফ্যাশন অফার! ২০% ছাড়</h2>
-  <p>সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা</p>
-</div>
+  <div class="main-wrapper">
+    <!-- বাম পাশের ক্যাটাগরি সাইডবার (স্ক্রিনশটের মতো) -->
+    <aside class="sidebar" id="sidebarMenu">
+      <div class="sidebar-item active" onclick="filterSection('all', this)">🛍️ সকল কালেকশন</div>
+      <div class="sidebar-item" onclick="filterSection('ছেলেদের শীতের কালেকশন', this)">🧥 ছেলেদের শীতের কালেকশন</div>
+      <div class="sidebar-item" onclick="filterSection('মেয়েদের শীতের কালেকশন', this)">🧣 মেয়েদের শীতের কালেকশন</div>
+      <div class="sidebar-item" onclick="filterSection('বাচ্চাদের শীতের কালেকশন', this)">🧸 বাচ্চাদের শীতের কালেকশন</div>
+      <div class="sidebar-item" onclick="filterSection('ছেলেদের সাধারণ কালেকশন', this)">👔 ছেলেদের পাঞ্জাবি ও শার্ট</div>
+      <div class="sidebar-item" onclick="filterSection('মেয়েদের থ্রি-পিস', this)">👗 মেয়েদের থ্রি-পিস</div>
+    </aside>
 
-<div class="cats">
-  <button class="cat-btn active" onclick="setCat('all', this)">সব পোশাক (২০০)</button>
-  <button class="cat-btn" onclick="setCat('men', this)">ছেলেদের পাঞ্জাবি</button>
-  <button class="cat-btn" onclick="setCat('women', this)">মেয়েদের থ্রি-পিস</button>
-  <button class="cat-btn" onclick="setCat('kids', this)">বাচ্চাদের পোশাক</button>
-</div>
-
-<div class="grid" id="productGrid"></div>
-
-<div class="modal" id="orderModal">
-  <div class="modal-content">
-    <h3 style="margin-top:0; color:#f85606;">অর্ডার ফর্ম <span style="float:right; cursor:pointer; color:#333;" onclick="closeModal()">✖</span></h3>
-    <form onsubmit="sendOrder(event)">
-      <input type="text" id="pName" readonly style="background:#eee; font-weight:bold;">
-      <input type="text" id="cName" placeholder="আপনার নাম *" required>
-      <input type="tel" id="cPhone" placeholder="মোবাইল নম্বর *" required>
-      <select id="cSize"><option>সাইজ: M</option><option selected>সাইজ: L</option><option>সাইজ: XL</option></select>
-      <textarea id="cAddr" rows="2" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা *" required></textarea>
-      <button type="submit" class="btn" style="background:#25D366;">WhatsApp-এ অর্ডার কনফার্ম করুন</button>
-    </form>
+    <!-- ডান পাশের ক্যাটাগরি অনুযায়ী প্রোডাক্ট গ্রিড -->
+    <main class="catalog-content" id="catalogArea"></main>
   </div>
-</div>
 
-<footer>© ২০২৬ শত রূপা ফ্যাশন | যোগাযোগ: 017XXXXXXXX</footer>
+  <!-- অর্ডার পপ-আপ ফর্ম -->
+  <div class="modal-bg" id="orderModal">
+    <div class="modal-card">
+      <h3>অর্ডার ফর্ম <span style="float:right; cursor:pointer; color:#555;" onclick="closeModal()">✖</span></h3>
+      <form onsubmit="submitWhatsAppOrder(event)">
+        <input type="text" id="selectedItem" readonly style="background:#f3f4f6; font-weight:bold;">
+        <input type="text" id="custName" placeholder="আপনার পূর্ণ নাম *" required>
+        <input type="tel" id="custPhone" placeholder="মোবাইল নম্বর *" required>
+        <select id="custSize">
+          <option value="M">সাইজ: M</option>
+          <option value="L" selected>সাইজ: L</option>
+          <option value="XL">সাইজ: XL</option>
+          <option value="Kids">বাচ্চাদের সাইজ</option>
+        </select>
+        <input type="number" id="custQty" value="1" min="1" placeholder="পরিমাণ">
+        <textarea id="custAddr" rows="2" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা *" required></textarea>
+        <button type="submit" class="wa-submit-btn">WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+      </form>
+    </div>
+  </div>
 
 <script>
-  const myWhatsApp = "8801700000000"; // আপনার WhatsApp নম্বর বসান
+  const myWhatsAppNumber = "8801700000000"; // আপনার WhatsApp নম্বর বসান
 
-  const imgs = {
-    men: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='300' height='200'><rect width='300' height='200' fill='%232c3e50'/><text x='50%' y='50%' fill='white' font-size='18' text-anchor='middle' dy='.3em'>ছেলেদের পাঞ্জাবি</text></svg>",
-    women: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='300' height='200'><rect width='300' height='200' fill='%238e44ad'/><text x='50%' y='50%' fill='white' font-size='18' text-anchor='middle' dy='.3em'>মেয়েদের থ্রি-পিস</text></svg>",
-    kids: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='300' height='200'><rect width='300' height='200' fill='%23e67e22'/><text x='50%' y='50%' fill='white' font-size='18' text-anchor='middle' dy='.3em'>বাচ্চাদের পোশাক</text></svg>"
-  };
+  // আপনি চাইলে নিচের লিংকে আপনার Google Sheet CSV লিংক বসাতে পারেন (খালি রাখলে নিচের ডেমো ডাটা দেখাবে)
+  const googleSheetCSV = ""; 
 
-  const items = [];
-  const types = ["men", "women", "kids"];
-  const names = { men: "ছেলেদের পাঞ্জাবি", women: "মেয়েদের থ্রি-পিস", kids: "বাচ্চাদের পোশাক" };
-  const prices = { men: 1500, women: 1800, kids: 950 };
+  // স্ক্রিনশটের মতো ক্যাটাগরি ভিত্তিক প্রোডাক্ট তালিকা (এখানে আপনার আসল ছবির লিংক ও নাম বসাবেন)
+  let products = [
+    // ১. ছেলেদের শীতের কালেকশন
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-101", name: "হুডি জ্যাকেট", price: 1250, img: "https://unsplash.com" },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-102", name: "প্যাডেড জ্যাকেট", price: 1650, img: "https://unsplash.com" },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-103", name: "ভার্সিটি জ্যাকেট", price: 1450, img: "https://unsplash.com" },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-104", name: "ডেনিম জ্যাকেট", price: 1350, img: "https://unsplash.com" },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-105", name: "সোয়েটার", price: 950, img: "https://unsplash.com" },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-106", name: "ডেনিম জিন্স", price: 1100, img: "https://unsplash.com" },
 
-  for (let i = 1; i <= 200; i++) {
-    let t = types[(i - 1) % 3];
-    items.push({ code: "DR-" + (100 + i), name: names[t] + " #" + i, cat: t, price: prices[t], img: imgs[t] });
-  }
-
-  let activeCat = "all";
-
-  function show(list) {
-    document.getElementById("productGrid").innerHTML = list.map(p => `
-      <div class="card">
-        <img src="${p.img}">
-        <div class="card-body">
-          <div class="title">${p.name} (${p.code})</div>
-          <div class="price">৳ ${p.price}</div>
-          <button class="btn" onclick="openForm('${p.name} (${p.code}) - ৳${p.price}')">অর্ডার করুন</button>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  function setCat(c, btn) {
-    activeCat = c;
-    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    filterData();
-  }
-
-  function filterData() {
-    let q = document.getElementById("search").value.toLowerCase();
-    show(items.filter(p => (activeCat === "all" || p.cat === activeCat) && (p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q))));
-  }
-
-  function openForm(title) {
-    document.getElementById("pName").value = title;
-    document.getElementById("orderModal").style.display = "flex";
-  }
-
-  function closeModal() {
-    document.getElementById("orderModal").style.display = "none";
-  }
-
-  function sendOrder(e) {
-    e.preventDefault();
-    let msg = `*নতুন অর্ডার - শত রূপা ফ্যাশন*%0Aপোশাক: ${document.getElementById("pName").value}%0Aসাইজ: ${document.getElementById("cSize").value}%0Aনাম: ${document.getElementById("cName").value}%0Aমোবাইল: ${document.getElementById("cPhone").value}%0Aঠিকানা: ${document.getElementById("cAddr").value}`;
-    window.open("https://wa.me" + myWhatsApp + "?text=" + msg, "_blank");
-    closeModal();
-  }
-
-  show(items);
-</script>
-</body>
-</html>
+    // ২. মেয়েদের শীতের কালেকশন
+    { category: "মেয়েদের শীতের কালেকশন", code: "WW-201", name: "লেডিস হুডি", price: 1150, img: "https://unsplash.com" },
+    { category: "মেয়েদের শীতের কালেকশন", code: "WW-202", name: "উইন্টার কোট", price: 1850, img: "https://unsplash.com" },
+    { category: "মেয়েদের শীতের কালেকশন", code: "WW-203", name: "লেডিস জ্যাকেট", price: 1550, img: "https://unsplash.com" },
