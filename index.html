@@ -3,30 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>পোশাক অর্ডার পেজ</title>
+    <title>শত রূপা ফ্যাশন</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f7f6;
             margin: 0;
-            padding: 30px 15px;
+            padding: 0;
             color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* হেডার সেকশন */
+        header {
+            background-color: #1a252f;
+            color: #ffffff;
+            text-align: center;
+            padding: 25px 15px 15px 15px;
+        }
+
+        header h1 {
+            margin: 0 0 8px 0;
+            font-size: 28px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 14px;
+            color: #cfd8dc;
+        }
+
+        /* নেভিগেশন বার */
+        nav {
+            background-color: #2c3e50;
+            text-align: center;
+            padding: 12px 0;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 18px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #f39c12;
+        }
+
+        /* মূল কনটেন্ট এরিয়া */
+        main {
+            flex: 1;
+            padding: 40px 15px;
         }
 
         /* প্রোডাক্ট কার্ড সেকশন */
         .product-container {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 25px;
             flex-wrap: wrap;
-            max-width: 900px;
+            max-width: 960px;
             margin: 0 auto 40px auto;
         }
 
         .product-card {
             background: #ffffff;
             border-radius: 8px;
-            padding: 25px 20px;
+            padding: 20px;
             width: 240px;
             text-align: center;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
@@ -37,15 +87,24 @@
             transform: translateY(-5px);
         }
 
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            background-color: #eaeaea;
+        }
+
         .product-card h3 {
-            margin: 0 0 10px 0;
-            font-size: 20px;
+            margin: 0 0 8px 0;
+            font-size: 19px;
             color: #222;
         }
 
         .product-card p {
-            margin: 0 0 20px 0;
-            font-size: 16px;
+            margin: 0 0 18px 0;
+            font-size: 15px;
             color: #555;
         }
 
@@ -53,8 +112,8 @@
             background-color: #28a745;
             color: white;
             border: none;
-            padding: 10px 24px;
-            font-size: 16px;
+            padding: 9px 22px;
+            font-size: 15px;
             border-radius: 5px;
             cursor: pointer;
             font-weight: bold;
@@ -67,7 +126,7 @@
 
         /* অর্ডার ফর্ম সেকশন (শুরুতে লুকানো থাকবে) */
         .order-form-container {
-            display: none; /* শুরুতে হাইড করা */
+            display: none; /* বাটনে ক্লিক করার আগ পর্যন্ত হাইড থাকবে */
             background: #ffffff;
             max-width: 480px;
             margin: 0 auto;
@@ -85,20 +144,20 @@
         .order-form-container h2 {
             text-align: center;
             margin-top: 0;
-            margin-bottom: 25px;
-            font-size: 24px;
+            margin-bottom: 22px;
+            font-size: 22px;
             color: #222;
         }
 
         .form-group {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 6px;
             font-weight: 600;
-            font-size: 15px;
+            font-size: 14px;
         }
 
         .form-group label span {
@@ -112,107 +171,148 @@
             padding: 10px 12px;
             border: 1px solid #ccc;
             border-radius: 5px;
-            font-size: 15px;
+            font-size: 14px;
             box-sizing: border-box;
         }
 
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
-            border-color: #28a745;
+            border-color: #f39c12;
             outline: none;
         }
 
         .submit-btn {
             width: 100%;
-            background-color: #28a745;
+            background-color: #f39c12;
             color: white;
             border: none;
             padding: 12px;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: bold;
             border-radius: 5px;
             cursor: pointer;
-            margin-top: 10px;
+            margin-top: 8px;
+            transition: background-color 0.2s;
         }
 
         .submit-btn:hover {
-            background-color: #218838;
+            background-color: #e67e22;
+        }
+
+        /* ফুটার সেকশন */
+        footer {
+            background-color: #1a252f;
+            color: #cfd8dc;
+            text-align: center;
+            padding: 20px 15px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin: 5px 0;
         }
     </style>
 </head>
 <body>
 
-    <!-- শুধুমাত্র তিনটি পোশাকের তালিকা -->
-    <div class="product-container">
-        <div class="product-card">
-            <h3>ছেলেদের পাঞ্জাবি</h3>
-            <p>মূল্য: ১,৫০০ টাকা</p>
-            <button class="order-btn" onclick="openOrderForm('ছেলেদের পাঞ্জাবি')">অর্ডার করুন</button>
+    <!-- হেডার -->
+    <header id="home">
+        <h1>শত রূপা ফ্যাশন</h1>
+        <p>সবার জন্য প্রিমিয়াম ও আরামদায়ক পোশাকের সমাহার</p>
+    </header>
+
+    <!-- নেভিগেশন মেনু -->
+    <nav>
+        <a href="#home">হোম</a>
+        <a href="#collection">কালেকশন</a>
+        <a onclick="openOrderForm('')">অর্ডার করুন</a>
+        <a href="#contact">যোগাযোগ</a>
+    </nav>
+
+    <!-- মূল অংশ -->
+    <main>
+        <!-- শুধুমাত্র তিনটি পোশাকের কালেকশন -->
+        <div class="product-container" id="collection">
+            <div class="product-card">
+                <!-- নিচের src="" এর ভেতরে আপনার ছবির লিংক বা ফাইলের নাম বসাবেন -->
+                <img src="panjabi.jpg" alt="ছেলেদের পাঞ্জাবি">
+                <h3>ছেলেদের পাঞ্জাবি</h3>
+                <p>মূল্য: ১,৫০০ টাকা</p>
+                <button class="order-btn" onclick="openOrderForm('ছেলেদের পাঞ্জাবি')">অর্ডার করুন</button>
+            </div>
+
+            <div class="product-card">
+                <img src="threepiece.jpg" alt="মেয়েদের থ্রি-পিস">
+                <h3>মেয়েদের থ্রি-পিস</h3>
+                <p>মূল্য: ১,৮০০ টাকা</p>
+                <button class="order-btn" onclick="openOrderForm('মেয়েদের থ্রি-পিস')">অর্ডার করুন</button>
+            </div>
+
+            <div class="product-card">
+                <img src="kids.jpg" alt="বাচ্চাদের পোশাক">
+                <h3>বাচ্চাদের পোশাক</h3>
+                <p>মূল্য: ৯৫০ টাকা</p>
+                <button class="order-btn" onclick="openOrderForm('বাচ্চাদের পোশাক')">অর্ডার করুন</button>
+            </div>
         </div>
 
-        <div class="product-card">
-            <h3>মেয়েদের থ্রি-পিস</h3>
-            <p>মূল্য: ১,৮০০ টাকা</p>
-            <button class="order-btn" onclick="openOrderForm('মেয়েদের থ্রি-পিস')">অর্ডার করুন</button>
+        <!-- অর্ডার ফর্ম (ক্লিক করলে ওপেন হবে) -->
+        <div class="order-form-container" id="orderFormSection">
+            <h2>অর্ডার ফর্ম</h2>
+            <form id="checkoutForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>আপনার নাম <span>*</span></label>
+                    <input type="text" id="customerName" placeholder="পূর্ণ নাম লিখুন" required>
+                </div>
+
+                <div class="form-group">
+                    <label>মোবাইল নম্বর <span>*</span></label>
+                    <input type="tel" id="customerPhone" placeholder="017XXXXXXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label>পছন্দের পোশাক সিলেক্ট করুন <span>*</span></label>
+                    <select id="selectedProduct" required>
+                        <option value="">-- পোশাক বেছে নিন --</option>
+                        <option value="ছেলেদের পাঞ্জাবি">ছেলেদের পাঞ্জাবি (১,৫০০ টাকা)</option>
+                        <option value="মেয়েদের থ্রি-পিস">মেয়েদের থ্রি-পিস (১,৮০০ টাকা)</option>
+                        <option value="বাচ্চাদের পোশাক">বাচ্চাদের পোশাক (৯৫০ টাকা)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>পরিমাণ (কয়টি) <span>*</span></label>
+                    <input type="number" id="quantity" value="1" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>সম্পূর্ণ ডেলিভারি ঠিকানা <span>*</span></label>
+                    <textarea id="address" rows="3" placeholder="গ্রাম/রাস্তা, থানা, জেলা লিখুন" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">অর্ডার কনফার্ম করুন</button>
+            </form>
         </div>
+    </main>
 
-        <div class="product-card">
-            <h3>বাচ্চাদের পোশাক</h3>
-            <p>মূল্য: ৯৫০ টাকা</p>
-            <button class="order-btn" onclick="openOrderForm('বাচ্চাদের পোশাক')">অর্ডার করুন</button>
-        </div>
-    </div>
-
-    <!-- অর্ডার ফর্ম -->
-    <div class="order-form-container" id="orderFormSection">
-        <h2>অর্ডার ফর্ম</h2>
-        <form id="checkoutForm" onsubmit="submitOrder(event)">
-            <div class="form-group">
-                <label>আপনার নাম <span>*</span></label>
-                <input type="text" id="customerName" placeholder="পূর্ণ নাম লিখুন" required>
-            </div>
-
-            <div class="form-group">
-                <label>মোবাইল নম্বর <span>*</span></label>
-                <input type="tel" id="customerPhone" placeholder="017XXXXXXXX" required>
-            </div>
-
-            <div class="form-group">
-                <label>পছন্দের পোশাক সিলেক্ট করুন <span>*</span></label>
-                <select id="selectedProduct" required>
-                    <option value="">-- পোশাক বেছে নিন --</option>
-                    <option value="ছেলেদের পাঞ্জাবি">ছেলেদের পাঞ্জাবি (১,৫০০ টাকা)</option>
-                    <option value="মেয়েদের থ্রি-পিস">মেয়েদের থ্রি-পিস (১,৮০০ টাকা)</option>
-                    <option value="বাচ্চাদের পোশাক">বাচ্চাদের পোশাক (৯৫০ টাকা)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>পরিমাণ (কয়টি) <span>*</span></label>
-                <input type="number" id="quantity" value="1" min="1" required>
-            </div>
-
-            <div class="form-group">
-                <label>সম্পূর্ণ ডেলিভারি ঠিকানা <span>*</span></label>
-                <textarea id="address" rows="3" placeholder="গ্রাম/রাস্তা, থানা, জেলা লিখুন" required></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn">অর্ডার কনফার্ম করুন</button>
-        </form>
-    </div>
+    <!-- ফুটার -->
+    <footer id="contact">
+        <p>যোগাযোগ: 017XXXXXXXX | ইমেইল: info@shotorupa.com</p>
+        <p>© ২০২৬ শত রূপা ফ্যাশন - সর্বস্বত্ব সংরক্ষিত</p>
+    </footer>
 
     <script>
         function openOrderForm(productName) {
-            // ফর্মটি দৃশ্যমান করা
             const formSection = document.getElementById('orderFormSection');
             formSection.style.display = 'block';
 
-            // যে বাটনে ক্লিক করা হয়েছে সেই পোশাকটি সিলেক্ট করা
             const productSelect = document.getElementById('selectedProduct');
-            productSelect.value = productName;
+            if (productName) {
+                productSelect.value = productName;
+            }
 
-            // স্মুথভাবে স্ক্রল করে ফর্মের কাছে নিয়ে যাওয়া
             formSection.scrollIntoView({ behavior: 'smooth' });
         }
 
@@ -222,7 +322,7 @@
             const product = document.getElementById('selectedProduct').value;
             const qty = document.getElementById('quantity').value;
             
-            alert(`ধন্যবাদ ${name}! আপনার "${product}" (${qty} টি)-এর অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে।`);
+            alert(`ধন্যবাদ ${name}! আপনার "${product}" (${qty} টি)-এর অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে।`);
             document.getElementById('checkoutForm').reset();
             document.getElementById('orderFormSection').style.display = 'none';
         }
