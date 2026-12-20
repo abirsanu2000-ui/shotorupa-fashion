@@ -13,13 +13,13 @@
   .search-input { padding: 7px 14px; border-radius: 4px; border: none; width: 320px; max-width: 50%; font-size: 13px; outline: none; }
   .main-wrapper { display: flex; min-height: calc(100vh - 50px); }
   .sidebar { width: 215px; background: #ffffff; border-right: 1px solid #e0e0e0; padding: 10px 0; flex-shrink: 0; position: sticky; top: 48px; height: calc(100vh - 48px); overflow-y: auto; }
-  .sidebar-item { padding: 10px 15px; font-size: 13px; color: #444; cursor: pointer; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f5f5f5; transition: all 0.15s; }
+  .sidebar-item { padding: 10px 15px; font-size: 13px; color: #444; cursor: pointer; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f5f5f5; }
   .sidebar-item:hover, .sidebar-item.active { background-color: #fff3e0; color: #ff5722; font-weight: bold; border-left: 4px solid #ff5722; }
   .catalog-content { flex: 1; padding: 15px; overflow-x: hidden; }
   .category-section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
   .category-title-bar { background: #eef2f7; padding: 8px 15px; text-align: center; font-size: 14px; font-weight: bold; color: #1e293b; border-bottom: 1px solid #dce4ec; }
   .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; padding: 12px; }
-  .item-card { background: #fff; border: 1px solid #eaeaea; border-radius: 5px; padding: 6px; text-align: center; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; flex-direction: column; justify-content: space-between; }
+  .item-card { background: #fff; border: 1px solid #eaeaea; border-radius: 5px; padding: 6px; text-align: center; cursor: pointer; transition: transform 0.15s; display: flex; flex-direction: column; justify-content: space-between; }
   .item-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.12); border-color: #ff5722; }
   .item-card img { width: 100%; height: 130px; object-fit: cover; border-radius: 4px; background: #f9f9f9; margin-bottom: 6px; }
   .item-name { font-size: 12px; color: #333; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
@@ -85,28 +85,80 @@
 <script>
   var myWhatsAppNumber = "8801700000000";
 
-  var sampleImg = {
-    mw: "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' width='200' height='200'%3E%3Crect width='200' height='200' fill='%2334495e'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle' dy='.3em'%3Eছেলেদের উইন্টার%3C/text%3E%3C/svg%3E",
-    ww: "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' width='200' height='200'%3E%3Crect width='200' height='200' fill='%238e44ad'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle' dy='.3em'%3Eমেয়েদের উইন্টার%3C/text%3E%3C/svg%3E",
-    kw: "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' width='200' height='200'%3E%3Crect width='200' height='200' fill='%23d35400'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle' dy='.3em'%3Eবাচ্চাদের উইন্টার%3C/text%3E%3C/svg%3E",
-    mc: "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' width='200' height='200'%3E%3Crect width='200' height='200' fill='%232980b9'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle' dy='.3em'%3Eপাঞ্জাবি ও শার্ট%3C/text%3E%3C/svg%3E",
-    wt: "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' width='200' height='200'%3E%3Crect width='200' height='200' fill='%23c0392b'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle' dy='.3em'%3Eমেয়েদের থ্রি-পিস%3C/text%3E%3C/svg%3E"
-  };
+  function makeBox(color, label) {
+    var c = document.createElement("canvas");
+    c.width = 200;
+    c.height = 200;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, 200, 200);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 15px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(label, 100, 105);
+    return c.toDataURL();
+  }
+
+  var imgMW = makeBox("#34495e", "ছেলেদের উইন্টার");
+  var imgWW = makeBox("#8e44ad", "মেয়েদের উইন্টার");
+  var imgKW = makeBox("#d35400", "বাচ্চাদের উইন্টার");
+  var imgMC = makeBox("#2980b9", "পাঞ্জাবি ও শার্ট");
+  var imgWT = makeBox("#c0392b", "মেয়েদের থ্রি-পিস");
 
   var products = [
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-101", name: "হুডি জ্যাকেট", price: 1250, img: sampleImg.mw },
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-102", name: "প্যাডেড জ্যাকেট", price: 1650, img: sampleImg.mw },
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-103", name: "ভার্সিটি জ্যাকেট", price: 1450, img: sampleImg.mw },
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-104", name: "ডেনিম জ্যাকেট", price: 1350, img: sampleImg.mw },
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-105", name: "সোয়েটার", price: 950, img: sampleImg.mw },
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-106", name: "ডেনিম জিন্স", price: 1100, img: sampleImg.mw },
-    { category: "মেয়েদের শীতের কালেকশন", code: "WW-201", name: "লেডিস হুডি", price: 1150, img: sampleImg.ww },
-    { category: "মেয়েদের শীতের কালেকশন", code: "WW-202", name: "উইন্টার কোট", price: 1850, img: sampleImg.ww },
-    { category: "মেয়েদের শীতের কালেকশন", code: "WW-203", name: "লেডিস জ্যাকেট", price: 1550, img: sampleImg.ww },
-    { category: "মেয়েদের শীতের কালেকশন", code: "WW-204", name: "কাশ্মীরি শাল", price: 1200, img: sampleImg.ww },
-    { category: "বাচ্চাদের শীতের কালেকশন", code: "KW-301", name: "কিডস জ্যাকেট", price: 850, img: sampleImg.kw },
-    { category: "বাচ্চাদের শীতের কালেকশন", code: "KW-302", name: "বেবি হুডি সেট", price: 950, img: sampleImg.kw },
-    { category: "বাচ্চাদের শীতের কালেকশন", code: "KW-303", name: "কিডস সোয়েটার", price: 750, img: sampleImg.kw },
-    { category: "ছেলেদের সাধারণ কালেকশন", code: "MC-401", name: "প্রিমিয়াম পাঞ্জাবি", price: 1500, img: sampleImg.mc },
-    { category: "ছেলেদের সাধারণ কালেকশন", code: "MC-402", name: "পোলো টি-শার্ট", price: 650, img: sampleImg.mc },
-    { category: "ছেলেদের সাধারণ কালেকশন", code: "MC-403", name: "ফরমাল শার্ট", price: 950, img: sampleImg.mc },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-101", name: "হুডি জ্যাকেট", price: 1250, img: imgMW },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-102", name: "প্যাডেড জ্যাকেট", price: 1650, img: imgMW },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-103", name: "ভার্সিটি জ্যাকেট", price: 1450, img: imgMW },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-104", name: "ডেনিম জ্যাকেট", price: 1350, img: imgMW },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-105", name: "সোয়েটার", price: 950, img: imgMW },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-106", name: "ডেনিম জিন্স", price: 1100, img: imgMW },
+
+    { category: "মেয়েদের শীতের কালেকশন", code: "WW-201", name: "লেডিস হুডি", price: 1150, img: imgWW },
+    { category: "মেয়েদের শীতের কালেকশন", code: "WW-202", name: "উইন্টার কোট", price: 1850, img: imgWW },
+    { category: "মেয়েদের শীতের কালেকশন", code: "WW-203", name: "লেডিস জ্যাকেট", price: 1550, img: imgWW },
+    { category: "মেয়েদের শীতের কালেকশন", code: "WW-204", name: "কাশ্মীরি শাল", price: 1200, img: imgWW },
+
+    { category: "বাচ্চাদের শীতের কালেকশন", code: "KW-301", name: "কিডস জ্যাকেট", price: 850, img: imgKW },
+    { category: "বাচ্চাদের শীতের কালেকশন", code: "KW-302", name: "বেবি হুডি সেট", price: 950, img: imgKW },
+    { category: "বাচ্চাদের শীতের কালেকশন", code: "KW-303", name: "কিডস সোয়েটার", price: 750, img: imgKW },
+
+    { category: "ছেলেদের সাধারণ কালেকশন", code: "MC-401", name: "প্রিমিয়াম পাঞ্জাবি", price: 1500, img: imgMC },
+    { category: "ছেলেদের সাধারণ কালেকশন", code: "MC-402", name: "পোলো টি-শার্ট", price: 650, img: imgMC },
+    { category: "ছেলেদের সাধারণ কালেকশন", code: "MC-403", name: "ফরমাল শার্ট", price: 950, img: imgMC },
+
+    { category: "মেয়েদের থ্রি-পিস", code: "WT-501", name: "জর্জেট থ্রি-পিস", price: 1800, img: imgWT },
+    { category: "মেয়েদের থ্রি-পিস", code: "WT-502", name: "কটন প্রিন্ট থ্রি-পিস", price: 1350, img: imgWT }
+  ];
+
+  var selectedCategory = "all";
+
+  function renderCatalog(list) {
+    var area = document.getElementById("catalogArea");
+    area.textContent = "";
+
+    var categories = new Array();
+    for (var i = 0; i < list.length; i++) {
+      if (categories.indexOf(list[i].category) === -1) {
+        categories.push(list[i].category);
+      }
+    }
+
+    if (categories.length === 0) {
+      area.textContent = "কোনো পোশাক পাওয়া যায়নি!";
+      return;
+    }
+
+    for (var j = 0; j < categories.length; j++) {
+      var cat = categories[j];
+
+      var sec = document.createElement("div");
+      sec.className = "category-section";
+
+      var titleBar = document.createElement("div");
+      titleBar.className = "category-title-bar";
+      titleBar.textContent = cat;
+      sec.appendChild(titleBar);
+
+      var grid = document.createElement("div");
+      grid.className = "items-grid";
+
