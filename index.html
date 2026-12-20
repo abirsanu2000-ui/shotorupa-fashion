@@ -5,260 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>শত রূপা ফ্যাশন | প্রোডাক্ট ক্যাটালগ</title>
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  }
-
-  body {
-    background-color: #f4f6f9;
-    color: #333;
-  }
-
-  /* টপ কমলা হেডার বার */
-  .top-header {
-    background: linear-gradient(90deg, #ff5722, #e64a19);
-    color: white;
-    padding: 10px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-  }
-
-  .brand-area {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 18px;
-    font-weight: bold;
-  }
-
-  .brand-badge {
-    background: #fff;
-    color: #ff5722;
-    padding: 2px 7px;
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 800;
-  }
-
-  .search-input {
-    padding: 7px 14px;
-    border-radius: 4px;
-    border: none;
-    width: 320px;
-    max-width: 50%;
-    font-size: 13px;
-    outline: none;
-  }
-
-  /* মূল লেআউট */
-  .main-wrapper {
-    display: flex;
-    min-height: calc(100vh - 50px);
-  }
-
-  /* বাম পাশের ক্যাটাগরি সাইডবার */
-  .sidebar {
-    width: 215px;
-    background: #ffffff;
-    border-right: 1px solid #e0e0e0;
-    padding: 10px 0;
-    flex-shrink: 0;
-    position: sticky;
-    top: 48px;
-    height: calc(100vh - 48px);
-    overflow-y: auto;
-  }
-
-  .sidebar-item {
-    padding: 10px 15px;
-    font-size: 13px;
-    color: #444;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border-bottom: 1px solid #f5f5f5;
-    transition: all 0.15s;
-  }
-
-  .sidebar-item:hover, .sidebar-item.active {
-    background-color: #fff3e0;
-    color: #ff5722;
-    font-weight: bold;
-    border-left: 4px solid #ff5722;
-  }
-
-  /* ডান পাশের মেইন ক্যাটালগ এরিয়া */
-  .catalog-content {
-    flex: 1;
-    padding: 15px;
-    overflow-x: hidden;
-  }
-
-  .category-section {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    margin-bottom: 20px;
-    overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-
-  .category-title-bar {
-    background: #eef2f7;
-    padding: 8px 15px;
-    text-align: center;
-    font-size: 14px;
-    font-weight: bold;
-    color: #1e293b;
-    border-bottom: 1px solid #dce4ec;
-  }
-
-  .items-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-    gap: 10px;
-    padding: 12px;
-  }
-
-  .item-card {
-    background: #fff;
-    border: 1px solid #eaeaea;
-    border-radius: 5px;
-    padding: 6px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .item-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
-    border-color: #ff5722;
-  }
-
-  .item-card img {
-    width: 100%;
-    height: 130px;
-    object-fit: cover;
-    border-radius: 4px;
-    background: #f9f9f9;
-    margin-bottom: 6px;
-  }
-
-  .item-name {
-    font-size: 12px;
-    color: #333;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-bottom: 3px;
-  }
-
-  .item-price {
-    font-size: 12px;
-    color: #ff5722;
-    font-weight: bold;
-    margin-bottom: 5px;
-  }
-
-  .order-mini-btn {
-    background: #ff5722;
-    color: white;
-    border: none;
-    padding: 5px 6px;
-    font-size: 11px;
-    border-radius: 3px;
-    cursor: pointer;
-    font-weight: bold;
-    width: 100%;
-  }
-
-  /* অর্ডার পপ-আপ ফর্ম */
-  .modal-bg {
-    display: none;
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(0,0,0,0.6);
-    justify-content: center;
-    align-items: center;
-    z-index: 2000;
-    padding: 15px;
-  }
-
-  .modal-card {
-    background: #fff;
-    width: 100%;
-    max-width: 420px;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-  }
-
-  .modal-card h3 {
-    color: #ff5722;
-    margin-bottom: 12px;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 8px;
-  }
-
-  .modal-card input, .modal-card select, .modal-card textarea {
-    width: 100%;
-    padding: 9px;
-    margin-bottom: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 13px;
-  }
-
-  .wa-submit-btn {
-    width: 100%;
-    background: #25D366;
-    color: white;
-    border: none;
-    padding: 11px;
-    font-size: 14px;
-    font-weight: bold;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background-color: #f4f6f9; color: #333; }
+  .top-header { background: linear-gradient(90deg, #ff5722, #e64a19); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+  .brand-area { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: bold; }
+  .brand-badge { background: #fff; color: #ff5722; padding: 2px 7px; border-radius: 4px; font-size: 13px; font-weight: 800; }
+  .search-input { padding: 7px 14px; border-radius: 4px; border: none; width: 320px; max-width: 50%; font-size: 13px; outline: none; }
+  .main-wrapper { display: flex; min-height: calc(100vh - 50px); }
+  .sidebar { width: 215px; background: #ffffff; border-right: 1px solid #e0e0e0; padding: 10px 0; flex-shrink: 0; position: sticky; top: 48px; height: calc(100vh - 48px); overflow-y: auto; }
+  .sidebar-item { padding: 10px 15px; font-size: 13px; color: #444; cursor: pointer; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f5f5f5; transition: all 0.15s; }
+  .sidebar-item:hover, .sidebar-item.active { background-color: #fff3e0; color: #ff5722; font-weight: bold; border-left: 4px solid #ff5722; }
+  .catalog-content { flex: 1; padding: 15px; overflow-x: hidden; }
+  .category-section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .category-title-bar { background: #eef2f7; padding: 8px 15px; text-align: center; font-size: 14px; font-weight: bold; color: #1e293b; border-bottom: 1px solid #dce4ec; }
+  .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; padding: 12px; }
+  .item-card { background: #fff; border: 1px solid #eaeaea; border-radius: 5px; padding: 6px; text-align: center; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; flex-direction: column; justify-content: space-between; }
+  .item-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.12); border-color: #ff5722; }
+  .item-card img { width: 100%; height: 130px; object-fit: cover; border-radius: 4px; background: #f9f9f9; margin-bottom: 6px; }
+  .item-name { font-size: 12px; color: #333; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
+  .item-price { font-size: 12px; color: #ff5722; font-weight: bold; margin-bottom: 5px; }
+  .order-mini-btn { background: #ff5722; color: white; border: none; padding: 5px 6px; font-size: 11px; border-radius: 3px; cursor: pointer; font-weight: bold; width: 100%; }
+  .modal-bg { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 2000; padding: 15px; }
+  .modal-card { background: #fff; width: 100%; max-width: 420px; border-radius: 8px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+  .modal-card h3 { color: #ff5722; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+  .modal-card input, .modal-card select, .modal-card textarea { width: 100%; padding: 9px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+  .wa-submit-btn { width: 100%; background: #25D366; color: white; border: none; padding: 11px; font-size: 14px; font-weight: bold; border-radius: 5px; cursor: pointer; }
   @media (max-width: 768px) {
     .main-wrapper { flex-direction: column; }
-    .sidebar {
-      width: 100%;
-      height: auto;
-      position: static;
-      display: flex;
-      overflow-x: auto;
-      padding: 5px;
-    }
-    .sidebar-item {
-      white-space: nowrap;
-      border-bottom: none;
-      border-left: none !important;
-      border-radius: 15px;
-      padding: 6px 12px;
-      margin-right: 5px;
-    }
-    .items-grid {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 8px;
-    }
+    .sidebar { width: 100%; height: auto; position: static; display: flex; overflow-x: auto; padding: 5px; }
+    .sidebar-item { white-space: nowrap; border-bottom: none; border-left: none !important; border-radius: 15px; padding: 6px 12px; margin-right: 5px; }
+    .items-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px; }
     .item-card img { height: 100px; }
   }
 </style>
@@ -307,25 +83,30 @@
   </div>
 
 <script>
-  const myWhatsAppNumber = "8801700000000";
+  var myWhatsAppNumber = "8801700000000";
 
-  // ক্যাটাগরি অনুযায়ী বিল্ট-ইন ছবি (যাতে কোনো ছবি ফাঁকা না দেখায়)
-  const sampleImg = {
-    mw: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><rect width='200' height='200' fill='%2334495e'/><text x='50%' y='50%' fill='white' font-size='14' text-anchor='middle' dy='.3em'>ছেলেদের উইন্টার</text></svg>",
-    ww: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><rect width='200' height='200' fill='%238e44ad'/><text x='50%' y='50%' fill='white' font-size='14' text-anchor='middle' dy='.3em'>মেয়েদের উইন্টার</text></svg>",
-    kw: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><rect width='200' height='200' fill='%23d35400'/><text x='50%' y='50%' fill='white' font-size='14' text-anchor='middle' dy='.3em'>বাচ্চাদের উইন্টার</text></svg>",
-    mc: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><rect width='200' height='200' fill='%232980b9'/><text x='50%' y='50%' fill='white' font-size='14' text-anchor='middle' dy='.3em'>পাঞ্জাবি ও শার্ট</text></svg>",
-    wt: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><rect width='200' height='200' fill='%23c0392b'/><text x='50%' y='50%' fill='white' font-size='14' text-anchor='middle' dy='.3em'>মেয়েদের থ্রি-পিস</text></svg>"
+  var sampleImg = {
+    mw: "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' width='200' height='200'%3E%3Crect width='200' height='200' fill='%2334495e'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle' dy='.3em'%3Eছেলেদের উইন্টার%3C/text%3E%3C/svg%3E",
+    ww: "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' width='200' height='200'%3E%3Crect width='200' height='200' fill='%238e44ad'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle' dy='.3em'%3Eমেয়েদের উইন্টার%3C/text%3E%3C/svg%3E",
+    kw: "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' width='200' height='200'%3E%3Crect width='200' height='200' fill='%23d35400'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle' dy='.3em'%3Eবাচ্চাদের উইন্টার%3C/text%3E%3C/svg%3E",
+    mc: "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' width='200' height='200'%3E%3Crect width='200' height='200' fill='%232980b9'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle' dy='.3em'%3Eপাঞ্জাবি ও শার্ট%3C/text%3E%3C/svg%3E",
+    wt: "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' width='200' height='200'%3E%3Crect width='200' height='200' fill='%23c0392b'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle' dy='.3em'%3Eমেয়েদের থ্রি-পিস%3C/text%3E%3C/svg%3E"
   };
 
-  // এখানে আপনার আসল পোশাকগুলোর ছবি (যেমন: "panjabi1.jpg") ও তথ্য বসাবেন
-  const products = [
+  var products = [
     { category: "ছেলেদের শীতের কালেকশন", code: "MW-101", name: "হুডি জ্যাকেট", price: 1250, img: sampleImg.mw },
     { category: "ছেলেদের শীতের কালেকশন", code: "MW-102", name: "প্যাডেড জ্যাকেট", price: 1650, img: sampleImg.mw },
     { category: "ছেলেদের শীতের কালেকশন", code: "MW-103", name: "ভার্সিটি জ্যাকেট", price: 1450, img: sampleImg.mw },
     { category: "ছেলেদের শীতের কালেকশন", code: "MW-104", name: "ডেনিম জ্যাকেট", price: 1350, img: sampleImg.mw },
     { category: "ছেলেদের শীতের কালেকশন", code: "MW-105", name: "সোয়েটার", price: 950, img: sampleImg.mw },
     { category: "ছেলেদের শীতের কালেকশন", code: "MW-106", name: "ডেনিম জিন্স", price: 1100, img: sampleImg.mw },
-
     { category: "মেয়েদের শীতের কালেকশন", code: "WW-201", name: "লেডিস হুডি", price: 1150, img: sampleImg.ww },
     { category: "মেয়েদের শীতের কালেকশন", code: "WW-202", name: "উইন্টার কোট", price: 1850, img: sampleImg.ww },
+    { category: "মেয়েদের শীতের কালেকশন", code: "WW-203", name: "লেডিস জ্যাকেট", price: 1550, img: sampleImg.ww },
+    { category: "মেয়েদের শীতের কালেকশন", code: "WW-204", name: "কাশ্মীরি শাল", price: 1200, img: sampleImg.ww },
+    { category: "বাচ্চাদের শীতের কালেকশন", code: "KW-301", name: "কিডস জ্যাকেট", price: 850, img: sampleImg.kw },
+    { category: "বাচ্চাদের শীতের কালেকশন", code: "KW-302", name: "বেবি হুডি সেট", price: 950, img: sampleImg.kw },
+    { category: "বাচ্চাদের শীতের কালেকশন", code: "KW-303", name: "কিডস সোয়েটার", price: 750, img: sampleImg.kw },
+    { category: "ছেলেদের সাধারণ কালেকশন", code: "MC-401", name: "প্রিমিয়াম পাঞ্জাবি", price: 1500, img: sampleImg.mc },
+    { category: "ছেলেদের সাধারণ কালেকশন", code: "MC-402", name: "পোলো টি-শার্ট", price: 650, img: sampleImg.mc },
+    { category: "ছেলেদের সাধারণ কালেকশন", code: "MC-403", name: "ফরমাল শার্ট", price: 950, img: sampleImg.mc },
