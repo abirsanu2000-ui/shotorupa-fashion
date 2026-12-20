@@ -3,316 +3,369 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>শত রূপা ফ্যাশন | প্রিমিয়াম ক্লথিং স্টোর</title>
+    <title>শত রূপা ফ্যাশন | অনলাইন শপিং (Daraz স্টাইল)</title>
     <style>
         :root {
-            --primary: #1a252f;
-            --secondary: #f39c12;
-            --accent: #28a745;
-            --whatsapp: #25D366;
-            --bg-light: #f4f7f6;
+            --daraz-orange: #f85606;
+            --daraz-dark: #d04500;
+            --bg-gray: #eff0f5;
+            --text-dark: #212121;
+            --text-gray: #757575;
         }
 
-        * { box-sizing: border-box; scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-light);
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            color: #333;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
-        /* অফার বার */
-        .top-bar {
-            background-color: var(--secondary);
-            color: #fff;
-            text-align: center;
-            padding: 7px 10px;
-            font-size: 13px;
-            font-weight: bold;
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
         }
 
-        /* হেডার ও মেনু */
-        header {
-            background-color: var(--primary);
+        /* ১. টপ মিনি বার */
+        .top-mini-bar {
+            background-color: #e44b00;
             color: #fff;
-            padding: 15px 5%;
+            font-size: 12px;
+            padding: 4px 8%;
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+        .top-mini-bar a { color: #fff; text-decoration: none; cursor: pointer; }
+
+        /* ২. দারাজ মেইন হেডার */
+        header {
+            background-color: var(--daraz-orange);
+            padding: 12px 8%;
+            display: flex;
             align-items: center;
-            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
 
-        .logo h1 { margin: 0; font-size: 24px; }
-        .logo span { color: var(--secondary); }
-
-        nav a {
+        .logo {
             color: #fff;
+            font-size: 24px;
+            font-weight: 800;
             text-decoration: none;
-            margin-left: 18px;
-            font-size: 15px;
-            cursor: pointer;
+            white-space: nowrap;
         }
-        nav a:hover { color: var(--secondary); }
+        .logo span { font-size: 13px; display: block; font-weight: normal; opacity: 0.9; }
 
-        /* হিরো ব্যানার */
-        .hero {
-            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
-            color: white;
-            text-align: center;
-            padding: 60px 20px;
-        }
-        .hero h2 { font-size: 32px; margin: 0 0 10px 0; }
-        .hero p { font-size: 16px; color: #dcdde1; max-width: 600px; margin: 0 auto 22px auto; }
-        .hero-btn {
-            background-color: var(--secondary);
-            color: white;
-            padding: 12px 28px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            display: inline-block;
-        }
-
-        /* ট্রাস্ট ব্যাজ */
-        .features {
+        /* সার্চ বার */
+        .search-container {
+            flex: 1;
+            max-width: 650px;
             display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            padding: 25px 5%;
             background: #fff;
-            border-bottom: 1px solid #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
         }
-        .feature-box { text-align: center; max-width: 240px; }
-        .feature-box h4 { margin: 0 0 4px 0; color: var(--primary); }
-        .feature-box p { margin: 0; font-size: 13px; color: #666; }
 
-        /* সার্চ ও ফিল্টার */
-        .filter-section {
-            max-width: 1100px;
-            margin: 35px auto 20px auto;
-            padding: 0 15px;
-            text-align: center;
-        }
-        .search-box {
+        .search-container input {
             width: 100%;
-            max-width: 450px;
-            padding: 11px 16px;
-            border: 2px solid #ddd;
-            border-radius: 25px;
+            border: none;
+            padding: 10px 15px;
             font-size: 14px;
-            margin-bottom: 18px;
             outline: none;
         }
-        .search-box:focus { border-color: var(--secondary); }
 
-        .filter-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .filter-btn {
-            background: #fff;
-            border: 1px solid #ccc;
-            padding: 8px 18px;
-            border-radius: 20px;
+        .search-container button {
+            background: #ffe1d2;
+            color: var(--daraz-orange);
+            border: none;
+            padding: 0 18px;
+            font-size: 16px;
             cursor: pointer;
-            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* কার্ট আইকন */
+        .cart-btn {
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            position: relative;
+            padding: 5px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -2px;
+            right: -6px;
+            background: #fff;
+            color: var(--daraz-orange);
+            font-size: 11px;
+            font-weight: bold;
+            padding: 1px 6px;
+            border-radius: 50%;
+        }
+
+        /* ৩. হিরো সেকশন (বাম পাশে ক্যাটাগরি + ডান পাশে ব্যানার) */
+        .hero-wrapper {
+            max-width: 1200px;
+            margin: 15px auto;
+            padding: 0 15px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .category-sidebar {
+            width: 220px;
+            background: #fff;
+            border-radius: 4px;
+            padding: 10px 0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            flex-shrink: 0;
+        }
+
+        .category-sidebar ul { list-style: none; }
+        .category-sidebar li {
+            padding: 9px 15px;
+            font-size: 13px;
+            color: #424242;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            transition: background 0.15s;
+        }
+        .category-sidebar li:hover {
+            background: #f5f5f5;
+            color: var(--daraz-orange);
             font-weight: 600;
         }
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
+
+        .main-banner {
+            flex: 1;
+            background: linear-gradient(120deg, #ff512f, #dd2476);
+            border-radius: 4px;
+            color: white;
+            padding: 35px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .main-banner h2 { font-size: 28px; margin-bottom: 10px; }
+        .main-banner p { font-size: 15px; margin-bottom: 20px; opacity: 0.95; }
+        .banner-btn {
+            background: #fff;
+            color: var(--daraz-orange);
+            padding: 10px 22px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            width: fit-content;
+            font-size: 14px;
         }
 
-        /* প্রোডাক্ট গ্রিড */
-        .product-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 20px;
-            max-width: 1150px;
-            margin: 0 auto 50px auto;
+        /* ৪. ফ্ল্যাশ সেল (Flash Sale) সেকশন */
+        .container {
+            max-width: 1200px;
+            margin: 25px auto;
             padding: 0 15px;
         }
 
-        .product-card {
+        .section-box {
             background: #fff;
-            border-radius: 8px;
+            border-radius: 4px;
             padding: 15px;
-            text-align: center;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-            transition: transform 0.2s;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
         }
-        .product-card:hover { transform: translateY(-4px); }
 
-        .product-card img {
+        .flash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .flash-title {
+            color: var(--daraz-orange);
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .timer-box span {
+            background: var(--daraz-orange);
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 13px;
+            margin: 0 2px;
+        }
+
+        /* ৫. দারাজ প্রোডাক্ট কার্ড গ্রিড */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 12px;
+        }
+
+        .daraz-card {
+            background: #fff;
+            border: 1px solid #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: box-shadow 0.2s, transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .daraz-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            transform: translateY(-2px);
+        }
+
+        .daraz-card img {
             width: 100%;
-            height: 180px;
+            height: 175px;
             object-fit: cover;
-            border-radius: 6px;
-            margin-bottom: 10px;
         }
 
-        .product-code { font-size: 12px; color: #888; }
-        .product-card h3 { margin: 5px 0; font-size: 17px; }
-        .price { font-size: 16px; font-weight: bold; color: var(--accent); margin-bottom: 12px; }
+        .card-body {
+            padding: 10px;
+        }
 
-        .order-btn {
-            width: 100%;
-            background-color: var(--accent);
-            color: white;
-            border: none;
-            padding: 9px;
-            font-size: 14px;
-            border-radius: 5px;
-            cursor: pointer;
+        .card-title {
+            font-size: 13px;
+            color: #212121;
+            line-height: 1.35;
+            height: 35px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .card-price {
+            color: var(--daraz-orange);
+            font-size: 17px;
             font-weight: bold;
         }
-        .order-btn:hover { background-color: #218838; }
 
-        /* অর্ডার ফর্ম (শুরুতে লুকানো থাকবে) */
-        .order-form-container {
-            display: none;
-            background: #fff;
-            max-width: 500px;
-            margin: 0 auto 50px auto;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-            border-top: 5px solid var(--secondary);
+        .card-discount {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 5px;
+        }
+        .card-discount del { margin-right: 5px; }
+        .card-discount span { color: #212121; font-weight: 600; }
+
+        .card-rating {
+            font-size: 11px;
+            color: #faca51;
+            margin-bottom: 8px;
+        }
+        .card-rating span { color: var(--text-gray); }
+
+        .card-actions {
+            display: flex;
+            gap: 5px;
         }
 
-        .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+        .btn-buy {
+            flex: 1;
+            background: var(--daraz-orange);
+            color: #fff;
+            border: none;
+            padding: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .btn-buy:hover { background: var(--daraz-dark); }
+
+        .btn-cart {
+            background: #2abbe8;
+            color: #fff;
+            border: none;
+            padding: 7px 10px;
+            font-size: 12px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        /* ৬. কার্ট ও অর্ডার সাইড ড্রয়ার (Modal) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-box {
+            background: #fff;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 6px;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 14px;
+            padding: 9px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
         }
 
-        .bill-summary {
-            background: #f8f9fa;
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px dashed #ccc;
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
-        .bill-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
-        .bill-total { border-top: 1px solid #ddd; padding-top: 6px; font-weight: bold; font-size: 16px; }
-
-        .submit-btn {
+        .checkout-btn {
             width: 100%;
-            background-color: var(--whatsapp);
-            color: white;
+            background: var(--daraz-orange);
+            color: #fff;
             border: none;
             padding: 12px;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
-            border-radius: 5px;
+            border-radius: 4px;
             cursor: pointer;
+            margin-top: 10px;
         }
 
-        /* রিভিউ ও ফুটার */
-        .reviews {
-            background: #fff;
-            padding: 40px 5%;
-            text-align: center;
-        }
-        .review-grid {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            max-width: 1000px;
-            margin: 20px auto 0 auto;
-        }
-        .review-card {
-            background: var(--bg-light);
-            padding: 18px;
-            border-radius: 8px;
-            width: 290px;
-            font-size: 14px;
-        }
-
+        /* ফুটার */
         footer {
-            background-color: var(--primary);
-            color: #cfd8dc;
-            text-align: center;
-            padding: 25px 15px;
-            font-size: 14px;
+            background: #2e2e54;
+            color: #fff;
+            padding: 35px 8% 20px 8%;
+            font-size: 13px;
+            margin-top: 40px;
         }
 
-        .floating-wa {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: var(--whatsapp);
-            color: white;
-            padding: 12px 18px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-        }
-    </style>
-</head>
-<body>
-
-    <div class="top-bar">🎉 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা! পণ্য হাতে পেয়ে টাকা পরিশোধ করুন।</div>
-
-    <header id="home">
-        <div class="logo"><h1>শত রূপা <span>ফ্যাশন</span></h1></div>
-        <nav>
-            <a href="#home">হোম</a>
-            <a href="#collection">কালেকশন</a>
-            <a onclick="openOrderForm('', 0)">অর্ডার করুন</a>
-            <a href="#contact">যোগাযোগ</a>
-        </nav>
-    </header>
-
-    <section class="hero">
-        <h2>সবার জন্য প্রিমিয়াম ও আরামদায়ক পোশাকের সমাহার</h2>
-        <p>ছেলেদের এক্সক্লুসিভ পাঞ্জাবি, মেয়েদের থ্রি-পিস এবং বাচ্চাদের সেরা মানের পোশাক এখন আপনার হাতের নাগালে।</p>
-        <a href="#collection" class="hero-btn">পোশাকগুলো দেখুন</a>
-    </section>
-
-    <section class="features">
-        <div class="feature-box">
-            <h4>🚚 দ্রুত ডেলিভারি</h4>
-            <p>সারা দেশে ২-৩ দিনের মধ্যে হোম ডেলিভারি</p>
-        </div>
-        <div class="feature-box">
-            <h4>💵 ক্যাশ অন ডেলিভারি</h4>
-            <p>পণ্য দেখে তারপর টাকা পরিশোধের সুবিধা</p>
-        </div>
-        <div class="feature-box">
-            <h4>🔄 সহজ এক্সচেঞ্জ</h4>
-            <p>সাইজ বা পণ্যে সমস্যা হলে সহজ পরিবর্তন</p>
-        </div>
-    </section>
-
-    <div class="filter-section" id="collection">
-        <h2>আমাদের পোশাকের কালেকশন</h2>
-        <input type="text" id="searchInput" class="search-box" placeholder="পোশাকের নাম বা কোড লিখুন (যেমন: পাঞ্জাবি, DR-101)..." onkeyup="filterProducts()">
-        
-        <div class="filter-buttons">
-            <button class="filter-btn active" onclick="setCategory('all', this)">সব পোশাক (২০০)</button>
-            <button class="filter-btn" onclick="setCategory('men', this)">ছেলেদের পাঞ্জাবি</button>
-            <button class="filter-btn" onclick="setCategory('women', this)">মেয়েদের থ্রি-পিস</button>
-            <button class="filter-btn" onclick="setCategory('kids', this)">বাচ্চাদের পোশাক</button>
-        </div>
-    </div>
-
-    <div class="product-container" id="productGrid"></div>
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
