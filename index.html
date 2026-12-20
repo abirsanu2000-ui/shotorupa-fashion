@@ -17,7 +17,7 @@
     color: #333;
   }
 
-  /* টপ কমলা-লাল হেডার বার (স্ক্রিনশটের মতো) */
+  /* টপ কমলা হেডার বার */
   .top-header {
     background: linear-gradient(90deg, #ff5722, #e64a19);
     color: white;
@@ -58,7 +58,7 @@
     outline: none;
   }
 
-  /* মূল লেআউট: বাম পাশে সাইডবার + ডান পাশে প্রোডাক্ট গ্রিড */
+  /* মূল লেআউট */
   .main-wrapper {
     display: flex;
     min-height: calc(100vh - 50px);
@@ -66,7 +66,7 @@
 
   /* বাম পাশের ক্যাটাগরি সাইডবার */
   .sidebar {
-    width: 210px;
+    width: 215px;
     background: #ffffff;
     border-right: 1px solid #e0e0e0;
     padding: 10px 0;
@@ -103,7 +103,6 @@
     overflow-x: hidden;
   }
 
-  /* প্রতিটি ক্যাটাগরির সেকশন বক্স (স্ক্রিনশটের মতো) */
   .category-section {
     background: #ffffff;
     border: 1px solid #e2e8f0;
@@ -113,7 +112,6 @@
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
   }
 
-  /* ক্যাটাগরি হেডার বার */
   .category-title-bar {
     background: #eef2f7;
     padding: 8px 15px;
@@ -124,7 +122,6 @@
     border-bottom: 1px solid #dce4ec;
   }
 
-  /* ঘন প্রোডাক্ট গ্রিড (স্ক্রিনশটের মতো এক সারিতে অনেকগুলো কার্ড) */
   .items-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
@@ -132,7 +129,6 @@
     padding: 12px;
   }
 
-  /* ছোট ও পরিচ্ছন্ন প্রোডাক্ট কার্ড */
   .item-card {
     background: #fff;
     border: 1px solid #eaeaea;
@@ -154,7 +150,7 @@
 
   .item-card img {
     width: 100%;
-    height: 135px;
+    height: 130px;
     object-fit: cover;
     border-radius: 4px;
     background: #f9f9f9;
@@ -182,7 +178,7 @@
     background: #ff5722;
     color: white;
     border: none;
-    padding: 4px 6px;
+    padding: 5px 6px;
     font-size: 11px;
     border-radius: 3px;
     cursor: pointer;
@@ -240,7 +236,6 @@
     cursor: pointer;
   }
 
-  /* মোবাইল স্ক্রিনের জন্য রেসপন্সিভ */
   @media (max-width: 768px) {
     .main-wrapper { flex-direction: column; }
     .sidebar {
@@ -279,8 +274,7 @@
   </header>
 
   <div class="main-wrapper">
-    <!-- বাম পাশের ক্যাটাগরি সাইডবার (স্ক্রিনশটের মতো) -->
-    <aside class="sidebar" id="sidebarMenu">
+    <aside class="sidebar">
       <div class="sidebar-item active" onclick="filterSection('all', this)">🛍️ সকল কালেকশন</div>
       <div class="sidebar-item" onclick="filterSection('ছেলেদের শীতের কালেকশন', this)">🧥 ছেলেদের শীতের কালেকশন</div>
       <div class="sidebar-item" onclick="filterSection('মেয়েদের শীতের কালেকশন', this)">🧣 মেয়েদের শীতের কালেকশন</div>
@@ -289,11 +283,9 @@
       <div class="sidebar-item" onclick="filterSection('মেয়েদের থ্রি-পিস', this)">👗 মেয়েদের থ্রি-পিস</div>
     </aside>
 
-    <!-- ডান পাশের ক্যাটাগরি অনুযায়ী প্রোডাক্ট গ্রিড -->
     <main class="catalog-content" id="catalogArea"></main>
   </div>
 
-  <!-- অর্ডার পপ-আপ ফর্ম -->
   <div class="modal-bg" id="orderModal">
     <div class="modal-card">
       <h3>অর্ডার ফর্ম <span style="float:right; cursor:pointer; color:#555;" onclick="closeModal()">✖</span></h3>
@@ -315,22 +307,25 @@
   </div>
 
 <script>
-  const myWhatsAppNumber = "8801700000000"; // আপনার WhatsApp নম্বর বসান
+  const myWhatsAppNumber = "8801700000000";
 
-  // আপনি চাইলে নিচের লিংকে আপনার Google Sheet CSV লিংক বসাতে পারেন (খালি রাখলে নিচের ডেমো ডাটা দেখাবে)
-  const googleSheetCSV = ""; 
+  // ক্যাটাগরি অনুযায়ী বিল্ট-ইন ছবি (যাতে কোনো ছবি ফাঁকা না দেখায়)
+  const sampleImg = {
+    mw: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><rect width='200' height='200' fill='%2334495e'/><text x='50%' y='50%' fill='white' font-size='14' text-anchor='middle' dy='.3em'>ছেলেদের উইন্টার</text></svg>",
+    ww: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><rect width='200' height='200' fill='%238e44ad'/><text x='50%' y='50%' fill='white' font-size='14' text-anchor='middle' dy='.3em'>মেয়েদের উইন্টার</text></svg>",
+    kw: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><rect width='200' height='200' fill='%23d35400'/><text x='50%' y='50%' fill='white' font-size='14' text-anchor='middle' dy='.3em'>বাচ্চাদের উইন্টার</text></svg>",
+    mc: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><rect width='200' height='200' fill='%232980b9'/><text x='50%' y='50%' fill='white' font-size='14' text-anchor='middle' dy='.3em'>পাঞ্জাবি ও শার্ট</text></svg>",
+    wt: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><rect width='200' height='200' fill='%23c0392b'/><text x='50%' y='50%' fill='white' font-size='14' text-anchor='middle' dy='.3em'>মেয়েদের থ্রি-পিস</text></svg>"
+  };
 
-  // স্ক্রিনশটের মতো ক্যাটাগরি ভিত্তিক প্রোডাক্ট তালিকা (এখানে আপনার আসল ছবির লিংক ও নাম বসাবেন)
-  let products = [
-    // ১. ছেলেদের শীতের কালেকশন
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-101", name: "হুডি জ্যাকেট", price: 1250, img: "https://unsplash.com" },
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-102", name: "প্যাডেড জ্যাকেট", price: 1650, img: "https://unsplash.com" },
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-103", name: "ভার্সিটি জ্যাকেট", price: 1450, img: "https://unsplash.com" },
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-104", name: "ডেনিম জ্যাকেট", price: 1350, img: "https://unsplash.com" },
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-105", name: "সোয়েটার", price: 950, img: "https://unsplash.com" },
-    { category: "ছেলেদের শীতের কালেকশন", code: "MW-106", name: "ডেনিম জিন্স", price: 1100, img: "https://unsplash.com" },
+  // এখানে আপনার আসল পোশাকগুলোর ছবি (যেমন: "panjabi1.jpg") ও তথ্য বসাবেন
+  const products = [
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-101", name: "হুডি জ্যাকেট", price: 1250, img: sampleImg.mw },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-102", name: "প্যাডেড জ্যাকেট", price: 1650, img: sampleImg.mw },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-103", name: "ভার্সিটি জ্যাকেট", price: 1450, img: sampleImg.mw },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-104", name: "ডেনিম জ্যাকেট", price: 1350, img: sampleImg.mw },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-105", name: "সোয়েটার", price: 950, img: sampleImg.mw },
+    { category: "ছেলেদের শীতের কালেকশন", code: "MW-106", name: "ডেনিম জিন্স", price: 1100, img: sampleImg.mw },
 
-    // ২. মেয়েদের শীতের কালেকশন
-    { category: "মেয়েদের শীতের কালেকশন", code: "WW-201", name: "লেডিস হুডি", price: 1150, img: "https://unsplash.com" },
-    { category: "মেয়েদের শীতের কালেকশন", code: "WW-202", name: "উইন্টার কোট", price: 1850, img: "https://unsplash.com" },
-    { category: "মেয়েদের শীতের কালেকশন", code: "WW-203", name: "লেডিস জ্যাকেট", price: 1550, img: "https://unsplash.com" },
+    { category: "মেয়েদের শীতের কালেকশন", code: "WW-201", name: "লেডিস হুডি", price: 1150, img: sampleImg.ww },
+    { category: "মেয়েদের শীতের কালেকশন", code: "WW-202", name: "উইন্টার কোট", price: 1850, img: sampleImg.ww },
