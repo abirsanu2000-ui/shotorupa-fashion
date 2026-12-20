@@ -6,23 +6,26 @@
     <title>শত রূপা ফ্যাশন - প্রিমিয়াম কালেকশন</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f6f9; color: #333; }
-        header { background-color: #1a252f; color: white; padding: 25px 20px; text-align: center; }
+        header { background-color: #1a252f; color: white; padding: 20px; text-align: center; }
         nav { background-color: #2c3e50; padding: 12px; text-align: center; }
         nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
-        .hero { background-color: #e67e22; color: white; padding: 45px 20px; text-align: center; }
+        
+        /* টাইটেল ব্যানার ছবির ডিজাইন */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('banner.jpg.jpeg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 90px 20px;
+            text-align: center;
+        }
+        .hero h2 { font-size: 32px; margin-bottom: 10px; }
+        .hero p { font-size: 18px; margin-bottom: 20px; }
+
         .products { display: flex; justify-content: center; gap: 20px; padding: 40px 20px; flex-wrap: wrap; }
         .card { background: white; border: 1px solid #ddd; border-radius: 8px; width: 250px; padding: 15px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-        
-        /* ছবির ডিজাইন */
-        .card img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 6px;
-            margin-bottom: 10px;
-        }
-
-        .btn { display: inline-block; margin-top: 10px; padding: 10px 20px; background-color: #27ae60; color: white; text-decoration: none; border-radius: 5px; cursor: pointer; border: none; font-size: 15px; }
+        .card img { width: 100%; height: 220px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
+        .btn { display: inline-block; margin-top: 10px; padding: 12px 25px; background-color: #27ae60; color: white; text-decoration: none; border-radius: 5px; cursor: pointer; border: none; font-size: 16px; font-weight: bold; }
         .btn:hover { background-color: #219150; }
         .order-section { max-width: 500px; margin: 20px auto 50px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         .order-section h2 { text-align: center; color: #1a252f; margin-bottom: 20px; }
