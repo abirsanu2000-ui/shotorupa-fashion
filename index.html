@@ -3,126 +3,159 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>শত রূপা ফ্যাশন</title>
+<title>শত রূপা ফ্যাশন | ShopBase স্টাইল ফুল অ্যাপ</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-  body { background: #f4f6f9; color: #333; }
-  .top-header { background: #ff5722; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-  .brand { font-size: 18px; font-weight: bold; }
-  .nav-links a { color: #fff; text-decoration: none; margin-left: 15px; font-size: 13px; font-weight: bold; }
-  .wrapper { display: flex; min-height: 90vh; }
-  .sidebar { width: 210px; background: #fff; border-right: 1px solid #ddd; padding: 10px 0; flex-shrink: 0; }
-  .side-btn { display: block; padding: 12px 15px; font-size: 14px; color: #333; text-decoration: none; border-bottom: 1px solid #f2f2f2; }
-  .side-btn:hover { background: #fff3e0; color: #ff5722; font-weight: bold; border-left: 4px solid #ff5722; }
-  .content { flex: 1; padding: 15px; }
-  .cat-box { background: #fff; border: 1px solid #e0e0e0; border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
-  .cat-head { background: #eef2f7; padding: 9px; text-align: center; font-weight: bold; font-size: 15px; border-bottom: 1px solid #dce4ec; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; padding: 12px; }
-  .card { border: 1px solid #eee; border-radius: 5px; padding: 6px; text-align: center; background: #fff; }
-  .card:hover { border-color: #ff5722; box-shadow: 0 3px 8px rgba(0,0,0,0.1); }
-  .card-img { height: 120px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 14px; margin-bottom: 6px; object-fit: cover; width: 100%; }
-  .card-title { font-size: 12px; font-weight: bold; margin-bottom: 3px; }
-  .card-price { font-size: 12px; color: #ff5722; font-weight: bold; margin-bottom: 6px; }
-  .order-btn { display: block; background: #0084FF; color: #fff; text-decoration: none; padding: 6px; width: 100%; border-radius: 3px; font-size: 11px; font-weight: bold; }
-  .order-btn:hover { background: #006bce; }
-  @media (max-width: 700px) { .wrapper { flex-direction: column; } .sidebar { width: 100%; display: flex; overflow-x: auto; } .side-btn { white-space: nowrap; } }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+  body { background: #eef1f5; color: #222; padding-bottom: 65px; }
+  .app-box { max-width: 520px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+  .top-bar { background: linear-gradient(90deg, #ff5722, #e64a19); color: #fff; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 99; }
+  .logo { font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+  .sb-tag { background: #fff; color: #ff5722; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 900; }
+  .search-wrap { background: #ff5722; padding: 0 12px 10px 12px; }
+  .search-wrap input { width: 100%; padding: 8px 12px; border: none; border-radius: 5px; font-size: 13px; outline: none; }
+  .notice { background: #fff3e0; color: #d84315; font-size: 12px; padding: 5px; font-weight: bold; border-bottom: 1px solid #ffe0b2; }
+  .banner { margin: 12px; background: linear-gradient(135deg, #ff6f00, #d84315); color: #fff; padding: 16px; border-radius: 8px; }
+  .banner h3 { font-size: 16px; margin-bottom: 4px; }
+  .banner p { font-size: 12px; opacity: 0.95; }
+  .grid-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 12px 12px 12px; }
+  .m-card { border-radius: 8px; padding: 12px 6px; text-align: center; color: #fff; cursor: pointer; font-size: 12px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .m-card i { display: block; font-size: 22px; font-style: normal; margin-bottom: 4px; }
+  .c1 { background: #2ecc71; } .c2 { background: #2980b9; } .c3 { background: #8e44ad; }
+  .c4 { background: #e74c3c; } .c5 { background: #f39c12; } .c6 { background: #16a085; }
+  .c7 { background: #3f51b5; } .c8 { background: #e91e63; } .c9 { background: #00acc1; }
+  .sec-head { padding: 10px 12px; background: #f8f9fa; border-top: 1px solid #eee; border-bottom: 1px solid #eee; font-weight: bold; font-size: 14px; color: #ff5722; display: flex; justify-content: space-between; }
+  .p-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 12px; }
+  .p-card { border: 1px solid #eee; border-radius: 6px; overflow: hidden; background: #fff; text-align: center; padding-bottom: 8px; }
+  .p-img { height: 125px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 15px; background-size: cover; background-position: center; }
+  .p-name { font-size: 13px; font-weight: bold; margin: 6px 6px 2px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-price { color: #e53935; font-weight: bold; font-size: 14px; margin-bottom: 6px; }
+  .p-btn { background: #ff5722; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; width: 88%; }
+  .tab { display: none; } .tab.active { display: block; }
+  .order-card { margin: 10px 12px; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .badge-ok { background: #2ecc71; color: #fff; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+  .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 999; }
+  .modal-box { background: #fff; padding: 18px; border-radius: 8px; width: 92%; max-width: 380px; }
+  .modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 8px; margin: 5px 0 10px 0; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+  .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; background: #fff; border-top: 1px solid #ddd; display: flex; padding: 7px 0; z-index: 100; }
+  .b-item { flex: 1; text-align: center; font-size: 11px; color: #555; cursor: pointer; }
+  .b-item.active { color: #ff5722; font-weight: bold; }
+  .b-item b { display: block; font-size: 18px; }
 </style>
 </head>
 <body>
 
-<div class="top-header">
-  <div class="brand">SB শত রূপা ফ্যাশন</div>
-  <div class="nav-links">
-    <a href="#men">ছেলেদের</a>
-    <a href="#women">মেয়েদের</a>
-    <a href="#kids">বাচ্চাদের</a>
+<div class="app-box">
+  <div class="top-bar">
+    <div class="logo"><span class="sb-tag">SB</span> শত রূপা ফ্যাশন</div>
+    <div style="font-size:18px; cursor:pointer;" onclick="openTab('orderTab')">🛒</div>
+  </div>
+
+  <div class="search-wrap">
+    <input type="text" id="q" placeholder="পোশাকের নাম বা কোড লিখুন (যেমন: M-101)..." onkeyup="draw()">
+  </div>
+
+  <div class="notice"><marquee>📢 শত রূপা ফ্যাশন - ৩০০+ প্রিমিয়াম পোশাকের কালেকশন! সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।</marquee></div>
+
+  <!-- হোম ট্যাব -->
+  <div id="homeTab" class="tab active">
+    <div class="banner">
+      <h3>ঘরে বসেই পছন্দের পোশাক অর্ডার করুন!</h3>
+      <p>ছেলেদের, মেয়েদের ও বাচ্চাদের এক্সক্লুসিভ কালেকশন। পণ্য হাতে পেয়ে টাকা পরিশোধ করুন।</p>
+    </div>
+
+    <!-- ShopBase স্টাইল ৯টি রঙিন মেনু বাটন -->
+    <div class="grid-menu">
+      <div class="m-card c1" onclick="setFilter('all')"><i>🛍️</i>সব প্রোডাক্ট (৩০০)</div>
+      <div class="m-card c2" onclick="setFilter('men')"><i>👔</i>ছেলেদের কালেকশন</div>
+      <div class="m-card c3" onclick="setFilter('women')"><i>👗</i>মেয়েদের কালেকশন</div>
+      <div class="m-card c4" onclick="setFilter('kids')"><i>🧸</i>বাচ্চাদের কালেকশন</div>
+      <div class="m-card c5" onclick="setFilter('hot')"><i>🔥</i>বুস্টিং প্রোডাক্ট</div>
+      <div class="m-card c6" onclick="setFilter('verified')"><i>✅</i>ভেরিফাইড কালেকশন</div>
+      <div class="m-card c7" onclick="openTab('orderTab')"><i>📦</i>অর্ডার ট্র্যাকিং</div>
+      <div class="m-card c8" onclick="openForm('কাস্টম অর্ডার - ৳১৫০০')"><i>📝</i>সরাসরি অর্ডার</div>
+      <div class="m-card c9" onclick="openTab('helpTab')"><i>🎧</i>হেল্পলাইন</div>
+    </div>
+
+    <div class="sec-head">
+      <span id="catTitle">সকল কালেকশন (৩০০ টি)</span>
+      <span style="color:#666; font-size:12px;">Cash On Delivery</span>
+    </div>
+    <div class="p-grid" id="grid"></div>
+  </div>
+
+  <!-- অর্ডার ট্র্যাকিং ট্যাব -->
+  <div id="orderTab" class="tab">
+    <div class="sec-head"><span>আপনার অর্ডার তালিকা</span></div>
+    <div id="orderList">
+      <div class="order-card">
+        <div><b>অর্ডার #SB-101</b><br>ছেলেদের পাঞ্জাবি (M-101) - ১ টি</div>
+        <span class="badge-ok">Confirmed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- সাপোর্ট ট্যাব -->
+  <div id="helpTab" class="tab">
+    <div class="sec-head"><span>কাস্টমার সাপোর্ট ও যোগাযোগ</span></div>
+    <div style="padding:25px 15px; text-align:center;">
+      <p style="font-size:14px; margin-bottom:10px;">সরাসরি কথা বলতে বা অর্ডার করতে আমাদের Messenger-এ মেসেজ দিন:</p>
+      <h3 style="color:#ff5722; margin-bottom:15px;">📞 017XXXXXXXX</h3>
+      <a href="https://m.me" target="_blank" style="background:#0084FF; color:#fff; padding:10px 20px; border-radius:5px; text-decoration:none; font-weight:bold; font-size:14px;">💬 Messenger-এ মেসেজ দিন</a>
+    </div>
+  </div>
+
+  <!-- নিচের ফিক্সড নেভিগেশন বার -->
+  <div class="bottom-nav">
+    <div class="b-item active" onclick="openTab('homeTab', this)"><b>🏠</b>হোম</div>
+    <div class="b-item" onclick="setFilter('all'); openTab('homeTab', this)"><b>🛍️</b>প্রোডাক্ট</div>
+    <div class="b-item" onclick="openTab('orderTab', this)"><b>📋</b>অর্ডার</div>
+    <div class="b-item" onclick="openTab('helpTab', this)"><b>🎧</b>সাপোর্ট</div>
   </div>
 </div>
 
-<div class="wrapper">
-  <div class="sidebar">
-    <a href="#men" class="side-btn">👔 ছেলেদের কালেকশন</a>
-    <a href="#women" class="side-btn">👗 মেয়েদের কালেকশন</a>
-    <a href="#kids" class="side-btn">🧸 বাচ্চাদের কালেকশন</a>
-  </div>
-
-  <div class="content">
-    <!-- ১. ছেলেদের কালেকশন -->
-    <div class="cat-box" id="men">
-      <div class="cat-head">👔 ছেলেদের কালেকশন</div>
-      <div class="grid">
-        <div class="card">
-          <div class="card-img" style="background:#2980b9;">M-101</div>
-          <div class="card-title">প্রিমিয়াম পাঞ্জাবি</div>
-          <div class="card-price">৳ ১,৫০০</div>
-          <a href="https://m.me্ডার: প্রিমিয়াম পাঞ্জাবি (M-101) - ৳১৫০০" target="_blank" class="order-btn">💬 Messenger-এ অর্ডার</a>
-        </div>
-        <div class="card">
-          <div class="card-img" style="background:#34495e;">M-102</div>
-          <div class="card-title">ফরমাল শার্ট</div>
-          <div class="card-price">৳ ৯৫০</div>
-          <a href="https://m.me্ডার: ফরমাল শার্ট (M-102) - ৳৯৫০" target="_blank" class="order-btn">💬 Messenger-এ অর্ডার</a>
-        </div>
-        <div class="card">
-          <div class="card-img" style="background:#2c3e50;">M-103</div>
-          <div class="card-title">হুডি জ্যাকেট</div>
-          <div class="card-price">৳ ১,২৫০</div>
-          <a href="https://m.me্ডার: হুডি জ্যাকেট (M-103) - ৳১২৫০" target="_blank" class="order-btn">💬 Messenger-এ অর্ডার</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- ২. মেয়েদের কালেকশন -->
-    <div class="cat-box" id="women">
-      <div class="cat-head">👗 মেয়েদের কালেকশন</div>
-      <div class="grid">
-        <div class="card">
-          <div class="card-img" style="background:#c0392b;">W-201</div>
-          <div class="card-title">জর্জেট থ্রি-পিস</div>
-          <div class="card-price">৳ ১,৮০০</div>
-          <a href="https://m.me্ডার: জর্জেট থ্রি-পিস (W-201) - ৳১৮০০" target="_blank" class="order-btn">💬 Messenger-এ অর্ডার</a>
-        </div>
-        <div class="card">
-          <div class="card-img" style="background:#8e44ad;">W-202</div>
-          <div class="card-title">কটন থ্রি-পিস</div>
-          <div class="card-price">৳ ১,৩৫০</div>
-          <a href="https://m.me্ডার: কটন থ্রি-পিস (W-202) - ৳১৩৫০" target="_blank" class="order-btn">💬 Messenger-এ অর্ডার</a>
-        </div>
-        <div class="card">
-          <div class="card-img" style="background:#9b59b6;">W-203</div>
-          <div class="card-title">লেডিস হুডি</div>
-          <div class="card-price">৳ ১,১৫০</div>
-          <a href="https://m.me্ডার: লেডিস হুডি (W-203) - ৳১১৫০" target="_blank" class="order-btn">💬 Messenger-এ অর্ডার</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- ৩. বাচ্চাদের কালেকশন -->
-    <div class="cat-box" id="kids">
-      <div class="cat-head">🧸 বাচ্চাদের কালেকশন</div>
-      <div class="grid">
-        <div class="card">
-          <div class="card-img" style="background:#d35400;">K-301</div>
-          <div class="card-title">বেবি কটন সেট</div>
-          <div class="card-price">৳ ৯৫০</div>
-          <a href="https://m.me্ডার: বেবি কটন সেট (K-301) - ৳৯৫০" target="_blank" class="order-btn">💬 Messenger-এ অর্ডার</a>
-        </div>
-        <div class="card">
-          <div class="card-img" style="background:#e67e22;">K-302</div>
-          <div class="card-title">কিডস জ্যাকেট</div>
-          <div class="card-price">৳ ৮৫০</div>
-          <a href="https://m.me্ডার: কিডস জ্যাকেট (K-302) - ৳৮৫০" target="_blank" class="order-btn">💬 Messenger-এ অর্ডার</a>
-        </div>
-        <div class="card">
-          <div class="card-img" style="background:#f39c12;">K-303</div>
-          <div class="card-title">কিডস সোয়েটার</div>
-          <div class="card-price">৳ ৭৫০</div>
-          <a href="https://m.me্ডার: কিডস সোয়েটার (K-303) - ৳৭৫০" target="_blank" class="order-btn">💬 Messenger-এ অর্ডার</a>
-        </div>
-      </div>
-    </div>
+<!-- Messenger অর্ডার ফর্ম মোডাল -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 style="color:#0084FF; margin-bottom:10px;">Messenger অর্ডার ফর্ম <span style="float:right; cursor:pointer; color:#333;" onclick="closeForm()">✖</span></h3>
+    <form onsubmit="submitFB(event)">
+      <input type="text" id="pTitle" readonly style="background:#f2f2f2; font-weight:bold;">
+      <input type="text" id="uName" placeholder="আপনার পূর্ণ নাম *" required>
+      <input type="tel" id="uPhone" placeholder="মোবাইল নম্বর *" required>
+      <select id="uSize"><option>সাইজ: M</option><option selected>সাইজ: L</option><option>সাইজ: XL</option><option>বাচ্চাদের সাইজ</option></select>
+      <input type="number" id="uQty" value="1" min="1" placeholder="পরিমাণ">
+      <textarea id="uAddr" rows="2" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা *" required></textarea>
+      <button type="submit" class="p-btn" style="background:#0084FF; width:100%; padding:10px;">💬 Messenger-এ অর্ডার পাঠান</button>
+    </form>
   </div>
 </div>
 
-</body>
-</html>
+<script>
+  var fbUser = "shotorupafashion"; // আপনার Facebook পেজের ইউজারনেম বসান
+  var activeCat = "all";
+
+  var products = [
+    { cat: "men", code: "M-101", name: "প্রিমিয়াম পাঞ্জাবি", price: 1500, bg: "#2980b9", img: "" },
+    { cat: "women", code: "W-101", name: "জর্জেট থ্রি-পিস", price: 1800, bg: "#8e44ad", img: "" },
+    { cat: "kids", code: "K-101", name: "বেবি কটন সেট", price: 950, bg: "#e74c3c", img: "" }
+  ];
+
+  // ৩০০টি প্রোডাক্ট অটো-জেনারেট
+  var meta = [
+    { c: "men", p: "M-", t: "ছেলেদের পোশাক", pr: 1500, bg: "#2980b9" },
+    { c: "women", p: "W-", t: "মেয়েদের পোশাক", pr: 1800, bg: "#8e44ad" },
+    { c: "kids", p: "K-", t: "বাচ্চাদের পোশাক", pr: 950, bg: "#e74c3c" }
+  ];
+
+  for (var m = 0; m < 3; m++) {
+    for (var i = 2; i <= 100; i++) {
+      products.push({ cat: meta[m].c, code: meta[m].p + (100 + i), name: meta[m].t + " #" + i, price: meta[m].pr, bg: meta[m].bg, img: "", hot: i <= 10 });
+    }
+  }
+
+  function setFilter(c) {
+    activeCat = c;
+    var titles = { all: "সকল কালেকশন (৩০০ টি)", men: "ছেলেদের কালেকশন (১০০ টি)", women: "মেয়েদের কালেকশন (১০০ টি)", kids: "বাচ্চাদের কালেকশন (১০০ টি)", hot: "বুস্টিং প্রোডাক্ট", verified: "ভেরিফাইড কালেকশন" };
+    document.getElementById("catTitle").innerText = titles[c] || "কালেকশন";
+    draw();
+  }
+
